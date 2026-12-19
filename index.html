@@ -386,6 +386,31 @@ body.touch .ab .k { display: none; }
   #title { padding-top: 4vh; }
 }
 /* ================= v4: fights, closet, custom rules, stickers ================= */
+/* rule lists (custom games and fights) */
+.ctlRow { margin: 8px 2px 4px; }
+.ctlRow .ruleRow { padding: 5px 2px; }
+.rules .h3.rh { margin: 16px 0 4px; font-size: 18px; }
+.rules .ruleRow.wide { flex-direction: column; align-items: stretch; }
+.rules .ruleRow.wide .opts { justify-content: flex-start; }
+.rules .ruleRow input[type=range] { width: min(240px, 46%); }
+.rules .ruleRow.dis { opacity: .4; pointer-events: none; }
+.rules .ruleRow label small { display: inline; }
+.rules .ruleRow .val { color: var(--ink2); }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }
+.preset { display: flex; align-items: center; gap: 6px; padding: 4px 12px 6px 6px; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--pc, var(--cream)); font-weight: 700; font-size: 14px; box-shadow: 0 3px 0 var(--ink); transition: transform .15s var(--pop); }
+.preset:hover { transform: translateY(-2px) rotate(-1.5deg); }
+.preset svg { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.shapePic { width: 22px; height: 22px; vertical-align: middle; margin: -3px 5px 0 -3px; }
+.shapePic path { fill: #fff6ea; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.opt.sel .shapePic path { fill: #fff; }
+#fightRules.ro input[type=range], #fightRules.ro .preset { pointer-events: none; opacity: .8; }
+@media (max-width: 760px) {
+  .rules .ruleRow input[type=range] { width: 100%; }
+  .rules .ruleRow:has(input[type=range]) { flex-direction: column; align-items: stretch; gap: 4px; }
+  .preset { font-size: 13px; padding: 3px 10px 5px 5px; }
+  .preset svg { width: 22px; height: 22px; }
+}
+
 #fx { position: fixed; inset: 0; pointer-events: none; z-index: 11; }
 #fovScore, #dashBtn .inked { -webkit-text-stroke: 0 !important; }
 .btn.coral { --bc: #ff9fae; }
@@ -428,6 +453,7 @@ body.touch .ab .k { display: none; }
 
 /* the fight HUD */
 #fhud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+#fx #dashBtn { pointer-events: auto; }
 .fhP { position: absolute; top: calc(14px + var(--safe-t)); left: 16px; background: var(--paper); border: 3px solid var(--ink); border-left: 14px solid var(--pc); border-radius: 18px; padding: 5px 14px 8px; box-shadow: 0 4px 0 var(--ink); min-width: 150px; }
 .fhP.r { left: auto; right: 78px; border-left: 3px solid var(--ink); border-right: 14px solid var(--pc); text-align: right; }
 .fhN { font-weight: 700; font-size: 19px; display: flex; gap: 8px; align-items: center; }
@@ -449,9 +475,10 @@ body.touch .ab .k { display: none; }
 @keyframes warnP { to { background: #ffd0d8; } }
 #fhWarn .arr { display: inline-block; font-size: 28px; line-height: 1; }
 #fhBottom { position: absolute; bottom: calc(18px + var(--safe-b)); left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; }
-#fhDash { position: relative; isolation: isolate; overflow: hidden; display: flex; gap: 8px; align-items: center; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; padding: 3px 12px 5px; font-weight: 700; box-shadow: 0 4px 0 var(--ink); }
-#fhDash i, #dashBtn i { position: absolute; inset: 0; background: var(--mint); transform-origin: left; transform: scaleX(var(--cd, 1)); z-index: -1; }
-#fhDash.ready i, #dashBtn.ready i { background: var(--mintD); }
+#mDash { position: absolute; left: 18px; bottom: calc(18px + var(--safe-b)); }
+#fhDash, #mDash { position: relative; isolation: isolate; overflow: hidden; display: flex; gap: 8px; align-items: center; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; padding: 3px 12px 5px; font-weight: 700; box-shadow: 0 4px 0 var(--ink); }
+#fhDash i, #mDash i, #dashBtn i { position: absolute; inset: 0; background: var(--mint); transform-origin: left; transform: scaleX(var(--cd, 1)); z-index: -1; }
+#fhDash.ready i, #mDash.ready i, #dashBtn.ready i { background: var(--mintD); }
 #fhPow { display: flex; gap: 6px; }
 .fpw { background: var(--c); border: 2.5px solid var(--ink); border-radius: 11px; padding: 1px 9px 3px; font-weight: 700; font-size: 14px; box-shadow: 0 3px 0 var(--ink); animation: popIn .35s var(--pop); }
 #fhHint { position: absolute; bottom: calc(66px + var(--safe-b)); left: 50%; transform: translateX(-50%); font-size: 14px; color: var(--ink2); font-weight: 600; white-space: nowrap; }
@@ -608,7 +635,11 @@ body.touch #fhDash kbd, body.touch #fhHint { display: none; }
   </div>
   <div id="touchHint" class="hidden">drag anywhere to tilt</div>
 </div>
-<div id="fx"><div id="banner"></div><div id="countdown"></div><div id="popups"></div><div id="tags"></div><div id="menuBub" class="sbub menu"></div></div>
+<div id="fx"><div id="banner"></div><div id="countdown"></div><div id="popups"></div><div id="tags"></div><div id="menuBub" class="sbub menu"></div>
+  <div id="fhWarn"><span class="arr">➜</span><span>tilt incoming!</span></div>
+  <button id="dashBtn" class="hidden" aria-label="Dash"><i></i><span class="inked">DASH</span></button>
+  <div id="mDash" class="hidden"><i></i><span>dash</span><kbd>Space</kbd></div>
+</div>
 
 <!-- Fight HUD -->
 <div id="fhud" class="hidden">
@@ -616,9 +647,7 @@ body.touch #fhDash kbd, body.touch #fhHint { display: none; }
   <div id="fhMid"><div id="fhRound">Round 1</div><div id="fhTime"></div><div id="fhFirst"></div></div>
   <div class="fhP r" id="fhR"><div class="fhN"><em id="fhMeR"></em><span id="fhNameR"></span></div><div class="pips" id="fhPipsR"></div></div>
   <button id="fPauseBtn" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 16 16"><rect x="2.5" y="2" width="4" height="12" rx="1.6" fill="#3d3355"/><rect x="9.5" y="2" width="4" height="12" rx="1.6" fill="#3d3355"/></svg></button>
-  <div id="fhWarn"><span class="arr">➜</span><span>tilt incoming!</span></div>
   <div id="fhBottom"><div id="fhPow"></div><div id="fhDash"><i></i><span>dash</span><kbd>Space</kbd></div></div>
-  <button id="dashBtn" class="hidden" aria-label="Dash"><i></i><span class="inked">DASH</span></button>
   <div id="fhHint">move: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> &nbsp; bonk off the edge!</div>
 </div>
 <div id="joy"><i></i></div>
@@ -659,6 +688,7 @@ body.touch #fhDash kbd, body.touch #fhHint { display: none; }
   <div class="panel">
     <div class="ribbon" style="--rc:var(--butter)"><span class="inked">Pick a mode</span></div>
     <div class="modeGrid stagger" id="modeList"></div>
+    <div id="ctlRow" class="rules ctlRow"></div>
     <div class="row"><button class="btn cream" data-back>Back</button><button class="btn big pink" id="goBtn"><span class="inked">Go!</span></button></div>
   </div>
 </div>
@@ -800,12 +830,8 @@ body.touch #fhDash kbd, body.touch #fhHint { display: none; }
       </div>
       <div id="fightRules">
         <div class="h3">Rules</div>
-        <div class="ruleRow"><label>Rounds to win</label><div class="opts" id="roundChips"></div></div>
-        <div class="ruleRow"><label>Arena</label><div class="opts" id="arenaChips"></div></div>
-        <div class="ruleRow"><label>Arena moves</label><div class="opts" id="mapChips"></div></div>
-        <div class="ruleNote" id="mapNote"></div>
-        <div class="ruleRow"><label>Floor shrinks if a round drags on</label><button class="toggle" id="tShrink" aria-label="Shrinking floor"></button></div>
-        <div class="ruleRow"><label>Power-ups</label><button class="toggle" id="tPow" aria-label="Power-ups"></button></div>
+        <div class="presets" id="fPresets"></div>
+        <div id="fBody" class="rules"></div>
       </div>
     </div>
     <div class="row" style="margin-top:12px"><button class="btn cream" data-back>Back</button><button class="btn big pink" id="fightGo"><span class="inked">Fight!</span></button></div>
@@ -817,18 +843,11 @@ body.touch #fhDash kbd, body.touch #fhHint { display: none; }
   <div class="panel">
     <div class="ribbon" style="--rc:var(--peach)"><span class="inked">Your rules</span></div>
     <div class="scroll customBody">
-      <div class="setRow"><label>Gravity <small id="cuGravV"></small></label><input type="range" id="cuGrav" min="0.4" max="1.8" step="0.05"></div>
-      <div class="setRow"><label>Platform size <small id="cuSizeV"></small></label><input type="range" id="cuSize" min="0.8" max="1.6" step="0.02"></div>
-      <div class="setRow"><label>Game speed <small id="cuSpeedV"></small></label><input type="range" id="cuSpeed" min="0.6" max="1.5" step="0.05"></div>
-      <div class="ruleRow"><label>Shape</label><div class="opts" id="cuShape"></div></div>
-      <div class="ruleRow"><label>Events</label><div class="opts" id="cuEvents"></div></div>
-      <div class="evGrid" id="cuEv"></div>
-      <div class="ruleRow"><label>Coins</label><div class="opts" id="cuCoins"></div></div>
-      <div class="setRow"><label>Power-ups</label><button class="toggle" id="cuPow" aria-label="Power-ups"></button></div>
-      <div class="setRow"><label>Second chance</label><button class="toggle" id="cuSecond" aria-label="Second chance"></button></div>
-      <div class="setRow"><label>Levels <small>new shapes, gets harder</small></label><button class="toggle" id="cuLevels" aria-label="Levels"></button></div>
+      <div class="presets" id="cuPresets"></div>
+      <div id="cuCtl" class="rules"></div>
+      <div id="cuBody" class="rules"></div>
     </div>
-    <div class="row" style="margin-top:12px"><button class="btn cream" data-back>Back</button><button class="btn sm peach" id="cuReset">Reset</button><button class="btn big pink" id="cuPlay"><span class="inked">Play!</span></button></div>
+    <div class="row" style="margin-top:12px"><button class="btn cream" data-back>Back</button><button class="btn sm butter" id="cuShuffle">Shuffle!</button><button class="btn sm peach" id="cuReset">Reset</button><button class="btn big pink" id="cuPlay"><span class="inked">Play!</span></button></div>
   </div>
 </div>
 
@@ -890,10 +909,12 @@ function defaultStats() {
 }
 function defaultSave() {
   return { coins: 0, best: {}, bestTime: {}, challengeBest: 0, challengeWon: false, stars: {}, stickers: {}, xp: 0,
-    owned: { platform: ['neon'], ball: ['chrome'], hat: ['none', 'bow'], face: ['none', 'happy'], trail: ['none', 'sparkle'], sky: ['cotton', 'mint'] },
-    equip: { platform: 'neon', ball: 'chrome', hat: 'bow', face: 'happy', trail: 'sparkle', sky: 'cotton' },
-    fight: { opp: 'cpu', diff: 'normal', rounds: 3, arena: 'circle', map: 'gentle', shrink: true, powerups: true },
-    custom: { gravity: 1, size: 1.22, shape: 'square', speed: 1, events: 'normal', ev: { wind: true, lowg: true, highg: true, slippery: true, shrink: true, rotate: true, obstacles: true }, coins: 'normal', powers: true, second: true, levels: true },
+    owned: { platform: ['neon'], ball: ['chrome'], hat: ['none', 'bow'], face: ['none'], trail: ['none', 'sparkle'], sky: ['cotton', 'mint'] },
+    equip: { platform: 'neon', ball: 'chrome', hat: 'bow', face: 'none', trail: 'sparkle', sky: 'cotton' },
+    fight: { opp: 'cpu', diff: 'normal', rounds: 3, arena: 'circle', surface: 'flat', map: 'gentle', shrink: true, powerups: true, lurch: true,
+      size: 1, height: 1, gravity: 1, grip: 1, speed: 1, dash: 1, bonk: 1, tilt: 1, shrinkAt: 18, cooldown: 1, wind: 0 },
+    custom: { gravity: 1, size: 1.22, shape: 'square', surface: 'flat', height: 1, spin: 0, tilt: 1, tiltSpeed: 1, grip: 1, bounce: 1, breeze: 0, speed: 1, events: 'normal', ev: { wind: true, lowg: true, highg: true, slippery: true, shrink: true, rotate: true, obstacles: true }, coins: 'normal', powers: true, second: true, levels: true },
+    play: { control: 'arena', motion: 'gentle' },
     name: '', beatCpu: {},
     settings: { sfx: 0.8, music: 0.5, sens: 1, gyro: false, shake: true, quality: true, fps: false },
     stats: defaultStats(), lastMode: 'endless' };
@@ -903,7 +924,7 @@ function loadSave() {
   try {
     const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (!s || typeof s !== 'object') return d;
-    for (const k of ['best', 'bestTime', 'owned', 'equip', 'settings', 'stats', 'stars', 'stickers', 'fight', 'custom', 'beatCpu']) d[k] = Object.assign(d[k], s[k] || {});
+    for (const k of ['best', 'bestTime', 'owned', 'equip', 'settings', 'stats', 'stars', 'stickers', 'fight', 'custom', 'beatCpu', 'play']) d[k] = Object.assign(d[k], s[k] || {});
     if (s.custom && s.custom.ev) d.custom.ev = Object.assign(defaultSave().custom.ev, s.custom.ev);
     // older saves: everyone gets the free wardrobe pieces
     for (const [k, free] of Object.entries(defaultSave().owned)) { if (!Array.isArray(d.owned[k])) d.owned[k] = []; for (const id of free) if (!d.owned[k].includes(id)) d.owned[k].push(id); }
@@ -1672,6 +1693,37 @@ const SHAPES = {
   star:     { name: 'Star', r: radialOf(Array.from({ length: 10 }, (_, k) => { const R = k % 2 ? 2.35 : 5.1, a = -Math.PI / 2 + k * Math.PI / 5; return [R * Math.cos(a), R * Math.sin(a)]; })) },
 };
 const SHAPE_ORDER = ['square', 'circle', 'hexagon', 'octagon', 'diamond', 'plus', 'triangle', 'star'];
+// extra outlines for custom games and fights (the level-up order above stays the same)
+const polar = f => Float32Array.from(ANG, a => f(a));
+Object.assign(SHAPES, {
+  pentagon: { name: 'Pentagon', r: radialOf(regular(5, 4.45, -Math.PI / 2)) },
+  oval:     { name: 'Oval', r: polar(a => { const A = 5.0, B = 3.2; return A * B / Math.hypot(B * Math.cos(a), A * Math.sin(a)); }) },
+  pill:     { name: 'Pill', r: radialOf((() => { const L = 2.5, R = 2.45, v = []; for (let k = 0; k <= 16; k++) { const t = -Math.PI / 2 + k / 16 * Math.PI; v.push([L + R * Math.cos(t), R * Math.sin(t)]); } for (let k = 0; k <= 16; k++) { const t = Math.PI / 2 + k / 16 * Math.PI; v.push([-L + R * Math.cos(t), R * Math.sin(t)]); } return v; })()) },
+  heart:    { name: 'Heart', r: radialOf(Array.from({ length: 96 }, (_, k) => { const t = k / 96 * TAU, x = 16 * Math.sin(t) ** 3, y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); return [x * 0.29, -(y + 2.2) * 0.29]; }).reverse()) },
+  flower:   { name: 'Flower', r: polar(a => 4.05 * (1 + 0.14 * Math.cos(6 * a))) },
+  gear:     { name: 'Gear', r: polar(a => 3.85 + 0.42 * Math.tanh(3.5 * Math.cos(10 * a))) },
+  blob:     { name: 'Blob', r: polar(a => 4.15 * (1 + 0.11 * Math.sin(3 * a + 1) + 0.07 * Math.cos(5 * a + 0.4))) },
+  bean:     { name: 'Peanut', r: polar(a => 3.4 + 1.5 * Math.cos(a) ** 2 - 0.35 * Math.sin(a) ** 2) },
+  tiny:     { name: 'Plate', r: new Float32Array(N).fill(3.0) },
+  cross2:   { name: 'X', r: polar(a => { const c = Math.abs(Math.cos(2 * a)); return 2.0 + 2.9 * Math.pow(c, 3); }) },
+});
+// every outline you can pick by hand
+const ALL_SHAPES = ['square', 'circle', 'tiny', 'hexagon', 'octagon', 'pentagon', 'diamond', 'triangle', 'oval', 'pill', 'bean', 'plus', 'cross2', 'star', 'heart', 'flower', 'gear', 'blob'];
+// the surface of the floor: height above the flat top, as a fraction of the hill height.
+// rho is 0 at the center and 1 at the rim (every surface is 0 at the rim), u and v are position / size.
+const SURFACES = {
+  flat:    { name: 'Flat', f: () => 0 },
+  dome:    { name: 'Dome', f: (rho) => 1 - rho * rho },
+  bowl:    { name: 'Bowl', f: (rho) => -(1 - rho * rho) },
+  peak:    { name: 'Mountain', f: (rho) => Math.pow(1 - rho, 1.6) },
+  crater:  { name: 'Volcano', f: (rho) => Math.sin(Math.PI * rho) ** 2 * 0.95 },
+  saddle:  { name: 'Saddle', f: (rho, u, v) => 1.6 * (u * u - v * v) * (1 - rho * rho) },
+  ramp:    { name: 'Ramp', f: (rho, u) => 0.8 * u * (1 - rho * rho) * 1.6 },
+  waves:   { name: 'Waves', f: (rho, u, v) => 0.5 * Math.sin(u * 6.5) * (1 - rho ** 6) },
+  ripples: { name: 'Ripples', f: (rho) => 0.42 * Math.sin(3 * Math.PI * rho) },
+  bumpy:   { name: 'Bumpy', f: (rho, u, v) => 0.45 * Math.sin(u * 8) * Math.sin(v * 8) * (1 - rho ** 6) },
+};
+
 
 // ---------------------------------------------------------------- painted rim stripe (turns red near the ball when it's in danger)
 function glowMaterial() {
@@ -1700,6 +1752,7 @@ function glowMaterial() {
 // ---------------------------------------------------------------- the platform
 const PH = 0.22;          // half thickness
 const BALL_R = 0.38;
+const RINGS = 14;         // rings of the top surface, so curved floors can bend
 class Platform {
   constructor() {
     this.group = new THREE.Group(); scene.add(this.group);
@@ -1707,19 +1760,27 @@ class Platform {
     this.morph = 1; this.morphDur = 1.6; this.size = 1; this.sizeTarget = 1; this.shrink = 1;
     this.P = new Float32Array(N * 2); this.maxR = 4;
     this.shape = 'square';
+    this.surf = 'flat'; this.sFrom = 'flat'; this.sH = 1; this.sHFrom = 1; this.sK = 1; this.hMax = 0; this.hMin = 0; this.curved = false; this.sMul = 1;
     // top
+    const NV = N * RINGS + 1, ring = (k, i) => 1 + (k - 1) * N + (i % N);
     const top = new THREE.BufferGeometry();
-    top.setAttribute('position', new THREE.BufferAttribute(new Float32Array((N + 1) * 3), 3));
-    top.setAttribute('normal', new THREE.BufferAttribute(new Float32Array((N + 1) * 3).map((_, i) => i % 3 === 1 ? 1 : 0), 3));
-    top.setAttribute('uv', new THREE.BufferAttribute(new Float32Array((N + 1) * 2), 2));
-    const ti = []; for (let i = 0; i < N; i++) ti.push(0, 1 + (i + 1) % N, 1 + i); top.setIndex(ti);
+    top.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NV * 3), 3));
+    top.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(NV * 3).map((_, i) => i % 3 === 1 ? 1 : 0), 3));
+    top.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(NV * 2), 2));
+    const ti = [], bi = [];
+    for (let i = 0; i < N; i++) { ti.push(0, ring(1, i + 1), ring(1, i)); bi.push(0, ring(1, i), ring(1, i + 1)); }
+    for (let k = 1; k < RINGS; k++) for (let i = 0; i < N; i++) {
+      const a = ring(k, i), an = ring(k, i + 1), c = ring(k + 1, i), cn = ring(k + 1, i + 1);
+      ti.push(a, cn, c, a, an, cn); bi.push(a, c, cn, a, cn, an);
+    }
+    top.setIndex(ti);
     this.topMat = toon('#ffffff');
     this.top = new THREE.Mesh(top, this.topMat); this.top.receiveShadow = true; this.group.add(this.top);
     // bottom
     const bot = new THREE.BufferGeometry();
-    bot.setAttribute('position', new THREE.BufferAttribute(new Float32Array((N + 1) * 3), 3));
-    bot.setAttribute('normal', new THREE.BufferAttribute(new Float32Array((N + 1) * 3).map((_, i) => i % 3 === 1 ? -1 : 0), 3));
-    const bi = []; for (let i = 0; i < N; i++) bi.push(0, 1 + i, 1 + (i + 1) % N); bot.setIndex(bi);
+    bot.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NV * 3), 3));
+    bot.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(NV * 3).map((_, i) => i % 3 === 1 ? -1 : 0), 3));
+    bot.setIndex(bi);
     this.botMat = toon('#999999');
     this.bot = new THREE.Mesh(bot, this.botMat); this.group.add(this.bot);
     // sides: glowing rim
@@ -1732,7 +1793,7 @@ class Platform {
     this.side = new THREE.Mesh(side, this.sideMat); this.side.castShadow = true; this.group.add(this.side);
     // ink outline: the same three surfaces, grown outward and drawn inside out
     const inkM = inkMaterial(0.075, 'radial');
-    for (const g of [top, bot, side]) { const h = new THREE.Mesh(g, inkM); h.frustumCulled = false; this.group.add(h); }
+    this.inks = [top, bot, side].map(g => { const h = new THREE.Mesh(g, inkM); h.frustumCulled = false; this.group.add(h); return h; });
     // flat bands that follow the outline: the painted stripe and two ink lines
     const band = (inner, outer, y, int) => {
       const g = new THREE.BufferGeometry();
@@ -1759,6 +1820,33 @@ class Platform {
     this.morph = instant ? 1 : 0; this.dirty = true;
     if (instant) this.Rfrom.set(SHAPES[name].r);
   }
+  // the floor's surface: dome, bowl, waves... morphs smoothly like the outline does
+  setSurface(id, height = 1, instant) {
+    if (!SURFACES[id]) id = 'flat';
+    height = clamp(+height || 1, 0.1, 2);
+    if (id === this.surf && Math.abs(height - this.sH) < 1e-4 && (this.sK >= 1 || instant)) { if (instant) this.sK = 1; return; }
+    this.sFrom = this.sK >= 1 ? this.surf : (this.sK < 0.5 ? this.sFrom : this.surf); this.sHFrom = this.sH;
+    this.surf = id; this.sH = height; this.sK = instant ? 1 : 0; this.dirty = true;
+    if (instant) { this.sFrom = id; this.sHFrom = height; }
+    this.curved = !(this.surf === 'flat' && (this.sK >= 1 || this.sFrom === 'flat'));
+  }
+  // height of the floor above the flat top at local (x, z)
+  hAt(x, z) {
+    if (!this.curved) return 0;
+    const r = Math.hypot(x, z), R = r < 1e-6 ? 1 : this.radiusAt(Math.atan2(z, x));
+    const rho = Math.min(1, r / Math.max(R, 1e-3)), S = 4 * this.size * this.shrink, u = x / S, v = z / S;
+    const H = 0.75 * this.size * this.shrink * this.sMul, k = smooth(this.sK);
+    const a = SURFACES[this.surf].f(rho, u, v) * this.sH;
+    if (k >= 1) return a * H;
+    return lerp(SURFACES[this.sFrom].f(rho, u, v) * this.sHFrom, a, k) * H;
+  }
+  topY(x, z) { return PH + this.hAt(x, z); }
+  // the surface's (local) up direction at (x, z)
+  normalAt(x, z, out) {
+    if (!this.curved) return out.set(0, 1, 0);
+    const e = 0.04, gx = (this.hAt(x + e, z) - this.hAt(x - e, z)) / (2 * e), gz = (this.hAt(x, z + e) - this.hAt(x, z - e)) / (2 * e);
+    return out.set(-gx, 1, -gz).normalize();
+  }
   // distance from the center to the edge in direction angle a (current outline)
   radiusAt(a) {
     a = ((a % TAU) + TAU) % TAU; const f = a / TAU * N; const i = Math.floor(f) % N, j = (i + 1) % N;
@@ -1780,8 +1868,10 @@ class Platform {
   }
   update(dt) {
     if (this.morph < 1) { this.morph = Math.min(1, this.morph + dt / this.morphDur); this.dirty = true; }
+    if (this.sK < 1) { this.sK = Math.min(1, this.sK + dt / this.morphDur); this.dirty = true; if (this.sK >= 1) this.sFrom = this.surf; }
+    this.curved = !(this.surf === 'flat' && (this.sK >= 1 || this.sFrom === 'flat'));
     const s = this.size * this.shrink;
-    if (Math.abs(s - (this._s || 0)) > 1e-5) this.dirty = true;
+    if (Math.abs(s - (this._s || 0)) > 1e-5 || this.sMul !== this._m) { this.dirty = true; this._m = this.sMul; }
     if (!this.dirty) return;
     this._s = s; this.dirty = false;
     if (!this.Rnow) this.Rnow = new Float32Array(N);
@@ -1795,12 +1885,22 @@ class Platform {
     const P = this.P;
     const tp = this.top.geometry.attributes.position.array, tu = this.top.geometry.attributes.uv.array;
     const bp = this.bot.geometry.attributes.position.array;
-    tp[0] = 0; tp[1] = PH; tp[2] = 0; bp[0] = 0; bp[1] = -PH; bp[2] = 0; tu[0] = 0.5; tu[1] = 0.5;
-    for (let i = 0; i < N; i++) {
-      const x = P[i * 2], z = P[i * 2 + 1];
-      tp.set([x, PH, z], (i + 1) * 3); bp.set([x, -PH, z], (i + 1) * 3);
-      tu[(i + 1) * 2] = x / 4 + 0.5; tu[(i + 1) * 2 + 1] = z / 4 + 0.5;
+    const h0 = this.hAt(0, 0); let hMax = Math.max(0, h0), hMin = Math.min(0, h0);
+    tp[0] = 0; tp[1] = PH + h0; tp[2] = 0; bp[0] = 0; bp[1] = -PH + Math.min(0, h0); bp[2] = 0; tu[0] = 0.5; tu[1] = 0.5;
+    for (let k = 1; k <= RINGS; k++) {
+      const f = k / RINGS;
+      for (let i = 0; i < N; i++) {
+        const x = P[i * 2] * f, z = P[i * 2 + 1] * f, h = k === RINGS ? 0 : this.hAt(x, z), j = 1 + (k - 1) * N + i;
+        if (h > hMax) hMax = h; if (h < hMin) hMin = h;
+        tp[j * 3] = x; tp[j * 3 + 1] = PH + h; tp[j * 3 + 2] = z;
+        bp[j * 3] = x; bp[j * 3 + 1] = -PH + Math.min(0, h); bp[j * 3 + 2] = z;
+        tu[j * 2] = x / 4 + 0.5; tu[j * 2 + 1] = z / 4 + 0.5;
+      }
     }
+    this.hMax = hMax; this.hMin = hMin;
+    this.inks[0].visible = !this.curved; // the grown outline would poke through a bumpy top; the rim lines still outline it
+    if (this.curved || this._wasCurved) { this.top.geometry.computeVertexNormals(); this.bot.geometry.computeVertexNormals(); this.bot.geometry.attributes.normal.needsUpdate = true; }
+    this._wasCurved = this.curved;
     // per-vertex outward normals (average of the two neighboring edges)
     const nx = new Float32Array(N), nz = new Float32Array(N);
     for (let i = 0; i < N; i++) {
@@ -1821,7 +1921,8 @@ class Platform {
       const a = m.geometry.attributes.position.array, { inner, outer, y } = m.userData;
       for (let i = 0; i < N; i++) {
         const x = P[i * 2], z = P[i * 2 + 1];
-        a.set([x + nx[i] * inner, y, z + nz[i] * inner, x + nx[i] * outer, y, z + nz[i] * outer], i * 6);
+        const x1 = x + nx[i] * inner, z1 = z + nz[i] * inner, x2 = x + nx[i] * outer, z2 = z + nz[i] * outer;
+        a.set([x1, y + this.hAt(x1, z1), z1, x2, y + this.hAt(x2, z2), z2], i * 6);
       }
       m.geometry.attributes.position.needsUpdate = true;
     }
@@ -1875,7 +1976,7 @@ class Hazard {
   }
   sync() {
     const h = this.hy * smooth(this.grow);
-    this.mesh.position.set(this.x, PH + h - 0.001, this.z); this.mesh.rotation.y = this.yaw;
+    this.mesh.position.set(this.x, plat.topY(this.x, this.z) + h - 0.001, this.z); this.mesh.rotation.y = this.yaw;
     this.mesh.scale.set(this.sx || 1, Math.max(0.001, smooth(this.grow)), 1);
     this.mesh.visible = this.grow > 0.002;
   }
@@ -1925,7 +2026,7 @@ class BallVis {
     this.hatId = id;
     if (HATS[id].build) { this.hat = new THREE.Group(); HATS[id].build(this.hat); this.hat.position.multiplyScalar(1.5); this.hat.userData.base = this.hat.position.clone(); this.hat.scale.setScalar(1.5); this.hatRoot.add(this.hat); }
   }
-  setFace(id) { if (!FACES[id]) id = 'none'; this.faceId = id; this.mood = null; }
+  setFace() { this.faceId = 'none'; this.mood = null; this.face.visible = false; } // balls have no faces
   setTrail(id) { this.trailId = TRAILS[id] ? id : 'none'; }
   setLook(look) { this.setSkin(look.ball); this.setHat(look.hat); this.setFace(look.face); this.setTrail(look.trail); }
   show(v) { this.shown = v; this.group.visible = v; this.hatRoot.visible = v; if (!v) this.face.visible = false; }
@@ -1999,12 +2100,15 @@ const platM = new THREE.Matrix4(), platPrev = new THREE.Matrix4(), platInv = new
 const platQ = new THREE.Quaternion(), platPos = new THREE.Vector3();
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3(), _n = new THREE.Vector3(), _vs = new THREE.Vector3();
 const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _axis = new THREE.Vector3();
-const _c2 = { x: 0, z: 0 };
+const _c2 = { x: 0, z: 0 }, _cn = new THREE.Vector3();
 const ONE = new THREE.Vector3(1, 1, 1);
 const mods = { g: 1, mu: 0.65, windX: 0, windZ: 0, shrink: 1, yawRate: 0, wind: 0 };
 const GRAV = 9.81 * 1.3;          // a little stronger than real gravity, so the ball reacts and turns around quickly
 const MAX_TILT = 0.36;            // radians (about 21 degrees)
 const BASE_SIZE = 1.22;           // the platform starts big and shrinks a little each level
+// extra knobs that custom games and fights can turn (everything else resets them)
+const PHYS = { tilt: 1, tiltW: 1, grip: 1, bounce: 1, spin: 0, breeze: 0 };
+const resetPhys = () => Object.assign(PHYS, { tilt: 1, tiltW: 1, grip: 1, bounce: 1, spin: 0, breeze: 0 });
 
 function composePlatform() {
   const ax = platState.ax, az = platState.az, ang = Math.hypot(ax, az);
@@ -2021,16 +2125,22 @@ composePlatform(); platPrev.copy(platM);
 const contactOut = { nx: 0, ny: 0, nz: 0, cx: 0, cy: 0, cz: 0, depth: 0 };
 function platformContact(px, py, pz, r) {
   const o = contactOut;
-  if (py > PH + r + 0.02 || py < -PH - r - 0.02) return -1;
+  if (py > PH + plat.hMax + r + 0.02 || py < -PH + plat.hMin - r - 0.02) return -1;
   if (px * px + pz * pz > (plat.maxR + r + 0.05) ** 2) return -1;
   let cx, cy, cz;
   if (plat.inside(px, pz)) {
-    if (py >= PH) { cx = px; cy = PH; cz = pz; }
-    else if (py <= -PH) { cx = px; cy = -PH; cz = pz; }
+    const h = plat.curved ? plat.hAt(px, pz) : 0, top = PH + h, bot = -PH + Math.min(0, h);
+    if (py >= top && plat.curved) { // a curved floor: distance along the local surface normal
+      plat.normalAt(px, pz, _cn);
+      const d = (py - top) * _cn.y; if (d >= r) return -1;
+      o.nx = _cn.x; o.ny = _cn.y; o.nz = _cn.z; o.cx = px - _cn.x * d; o.cy = py - _cn.y * d; o.cz = pz - _cn.z * d; return o.depth = r - d;
+    }
+    if (py >= top) { cx = px; cy = top; cz = pz; }
+    else if (py <= bot) { cx = px; cy = bot; cz = pz; }
     else { // center inside the slab (only after a hard hit): push out the shortest way
-      const dE = plat.closest(px, pz, _c2), dT = PH - py, dB = py + PH;
-      if (dT <= dE && dT <= dB) { o.nx = 0; o.ny = 1; o.nz = 0; o.cx = px; o.cy = PH; o.cz = pz; return o.depth = r + dT; }
-      if (dB <= dE) { o.nx = 0; o.ny = -1; o.nz = 0; o.cx = px; o.cy = -PH; o.cz = pz; return o.depth = r + dB; }
+      const dE = plat.closest(px, pz, _c2), dT = top - py, dB = py - bot;
+      if (dT <= dE && dT <= dB) { if (plat.curved) plat.normalAt(px, pz, _cn); else _cn.set(0, 1, 0); o.nx = _cn.x; o.ny = _cn.y; o.nz = _cn.z; o.cx = px; o.cy = top; o.cz = pz; return o.depth = r + dT * _cn.y; }
+      if (dB <= dE) { o.nx = 0; o.ny = -1; o.nz = 0; o.cx = px; o.cy = bot; o.cz = pz; return o.depth = r + dB; }
       const l = dE || 1; o.nx = (_c2.x - px) / l; o.ny = 0; o.nz = (_c2.z - pz) / l; o.cx = _c2.x; o.cy = py; o.cz = _c2.z; return o.depth = r + dE;
     }
   } else { plat.closest(px, pz, _c2); cx = _c2.x; cz = _c2.z; cy = clamp(py, -PH, PH); }
@@ -2042,7 +2152,7 @@ function platformContact(px, py, pz, r) {
 const rotY = (x, z, a) => { const c = Math.cos(a), s = Math.sin(a); return [x * c + z * s, -x * s + z * c]; };
 function hazardContact(hz, px, py, pz, r) {
   const o = contactOut, g = smooth(hz.grow); if (g < 0.05) return -1;
-  const hy = hz.hy * g, cyc = PH + hy;
+  const hy = hz.hy * g, cyc = plat.topY(hz.x, hz.z) + hy;
   const dx0 = px - hz.x, dz0 = pz - hz.z;
   const hxs = (hz.hx || 0) * (hz.sx || 1);
   if (dx0 * dx0 + dz0 * dz0 > (Math.max(hxs, hz.hz || 0, hz.rad || 0) * 1.5 + r + 0.2) ** 2) return -1;
@@ -2120,10 +2230,11 @@ function surfaceVelocity(cx, cy, cz, dt, out) {
 
 const SUB = 240;
 function physicsStep(dt, input) {
+  if (ballModeOn()) { ballModeStep(dt, input); return; }
   const sens = save.settings.sens;
-  let tx = -input.y * MAX_TILT * sens, tz = -input.x * MAX_TILT * sens;
+  let tx = -input.y * MAX_TILT * sens * PHYS.tilt, tz = -input.x * MAX_TILT * sens * PHYS.tilt;
   if (G.abil.stab.active > 0) { tx *= 0.45; tz *= 0.45; }
-  platformStep(dt, tx, tz, 18);
+  platformStep(dt, tx, tz, 18 * PHYS.tiltW);
   ballStep(ball, dt, null);
 }
 // the platform: critically damped springs toward the wanted tilt (tx, tz)
@@ -2132,7 +2243,7 @@ function platformStep(dt, tx, tz, w0) {
   platState.vax += (w0 * w0 * (tx - platState.ax) - 2 * w0 * platState.vax) * dt; platState.ax += platState.vax * dt;
   platState.vaz += (w0 * w0 * (tz - platState.az) - 2 * w0 * platState.vaz) * dt; platState.az += platState.vaz * dt;
   platState.yawRate = damp(platState.yawRate, mods.yawRate, 1.5, dt);
-  platState.yaw += platState.yawRate * dt;
+  platState.yaw += (platState.yawRate + PHYS.spin) * dt;
   platState.t += dt;
   platState.bob = 0.035 * Math.sin(platState.t * 1.25);
   composePlatform();
@@ -2143,6 +2254,7 @@ function ballStep(b, dt, push) {
   if (!b.active) return;
   b.v.y -= GRAV * mods.g * dt;
   b.v.x += mods.windX * dt; b.v.z += mods.windZ * dt;
+  if (PHYS.breeze > 0) { const t = platState.t * 0.13; b.v.x += Math.cos(t) * PHYS.breeze * 2.4 * dt; b.v.z += Math.sin(t * 1.37 + 1) * PHYS.breeze * 2.4 * dt; } // a steady, slowly turning breeze
   if (push && (push.x || push.z)) {
     // a motor that fades out as the ball nears its top speed in the pushed direction,
     // so a ball can't outrun a shove from the other one by just holding a key
@@ -2163,7 +2275,7 @@ function ballStep(b, dt, push) {
     // The floor carries the ball along (spin, sway) but its up-and-down motion from tilting is not passed on,
     // so tilting never throws or bounces the ball; the ball just rides the surface.
     if (top) _vs.addScaledVector(_n, -_vs.dot(_n));
-    resolveContact(b, _n, o.depth, _vs, mods.mu * (top ? 1 : 0.6), 0.28, 0, true);
+    resolveContact(b, _n, o.depth, _vs, mods.mu * PHYS.grip * (top ? 1 : 0.6), 0.28 * PHYS.bounce, 0, true);
     b.contact = true; b.onPlat = top; if (top) b.topT = 0;
     // rolling resistance and spin damping while touching the surface
     if (top) {
@@ -2181,10 +2293,9 @@ function ballStep(b, dt, push) {
   b.topT += dt; b.bounceT += dt;
   if (!b.contact && b.topT < 0.12 && b.bounceT > 0.3) {
     _v1.copy(b.p).applyMatrix4(platInv);
-    const gap = _v1.y - (PH + BALL_R);
+    const gap = _v1.y - (plat.topY(_v1.x, _v1.z) + BALL_R);
     if (gap > -0.01 && gap < 0.15 && plat.inside(_v1.x, _v1.z)) {
-      _n.set(0, 1, 0).applyQuaternion(platQ);
-      _v2.set(_v1.x, PH, _v1.z).applyMatrix4(platM);
+      plat.normalAt(_v1.x, _v1.z, _n).applyQuaternion(platQ);
       const vrel = b.v.dot(_n);
       if (vrel > 0) b.v.addScaledVector(_n, -vrel);
       b.p.addScaledVector(_n, -gap);
@@ -2278,7 +2389,7 @@ addEventListener('keydown', e => {
   }
   if (G.state === 'playing' && G.countdown <= 0) {
     if (e.code === 'Digit1' || e.code === 'KeyJ') useAbility('slow');
-    if (e.code === 'Digit2' || e.code === 'KeyK' || e.code === 'Space') useAbility('stab');
+    if (e.code === 'Digit2' || e.code === 'KeyK' || (e.code === 'Space' && G.control !== 'ball')) useAbility('stab');
     if (e.code === 'Digit3' || e.code === 'KeyL') useAbility('magnet');
   }
 });
@@ -2464,7 +2575,7 @@ const STICKERS = [
   { id: 'kabonk', name: 'KA-BONK!', desc: 'Land a really, really big bonk', icon: 'bonk', color: '#ffe8a6', reward: 60, fight: r => r.biggest >= 8 },
   { id: 'sumo', name: 'Sumo', desc: 'Knock the other ball off 3 times in one match', icon: 'bonk', color: '#d8c6fb', reward: 100, fight: r => r.pushOffs >= 3 },
   { id: 'online1', name: 'Pen Pals', desc: 'Finish an online match with a friend', icon: 'wifi', color: '#b6dffd', reward: 80, fight: r => r.online },
-  { id: 'dressed', name: 'Dressed Up', desc: 'Wear a hat, a face and a trail at once', icon: 'hat', color: '#ffd2b4', reward: 40, life: () => save.equip.hat !== 'none' && save.equip.face !== 'none' && save.equip.trail !== 'none' && (save.owned.hat.length > 2 || save.owned.face.length > 2 || save.owned.trail.length > 2) },
+  { id: 'dressed', name: 'Dressed Up', desc: 'Wear a hat and a trail at once', icon: 'hat', color: '#ffd2b4', reward: 40, life: () => save.equip.hat !== 'none' && save.equip.trail !== 'none' && (save.owned.hat.length > 2 || save.owned.trail.length > 2) },
   { id: 'mad', name: 'Mad Scientist', desc: 'Play a game with your own rules', icon: 'beaker', color: '#b4ecd4', reward: 30, life: () => save.stats.customRuns >= 1 },
   { id: 'gold', name: 'Gold Star', desc: 'Get all 3 stars in any mode', icon: 'star', color: '#ffcf5c', reward: 200, life: () => Object.values(save.stars).some(v => v >= 3) },
 ];
@@ -2510,7 +2621,7 @@ const CD_STEP = 0.62;
 function showCount(txt) { const el = $('countdown'); el.textContent = txt; el.classList.toggle('go', txt === 'GO!' || txt === 'FIGHT!'); el.classList.toggle('fightTxt', txt === 'FIGHT!'); el.classList.remove('anim'); void el.offsetWidth; el.classList.add('anim'); }
 function startBanner() {
   const M = MODES[G.mode];
-  banner(M.name, G.mode === 'endless' ? 'stay on the platform' : G.mode === 'precision' ? 'park it in the rings' : G.mode === 'challenge' ? '10 trials, 20 seconds each' : G.mode === 'hardcore' ? 'no help. good luck!' : 'roll through the gates', M.color);
+  banner(M.name, G.mode === 'endless' ? 'stay on the platform' : G.mode === 'precision' ? 'park it in the rings' : G.mode === 'challenge' ? '10 trials, 20 seconds each' : G.mode === 'hardcore' ? 'no help. good luck!' : G.mode === 'custom' ? 'your rules!' : 'roll through the gates', M.color);
 }
 function updateCountdown(dt) {
   const prev = Math.ceil(G.countdown / CD_STEP);
@@ -2529,12 +2640,16 @@ function startRun(mode) {
   G.mode = mode; save.lastMode = mode; persist();
   if (FIGHT.on) endFight();
   clearWorld(); resetPlatform(); resetBall(3.4); TrailFX.clear();
-  G.baseG = 1; G.baseSize = BASE_SIZE;
+  G.baseG = 1; G.baseSize = BASE_SIZE; resetPhys(); plat.setSurface('flat', 1, true);
+  G.control = save.play.control === 'ball' ? 'ball' : 'arena'; G.motion = MAP_MOTION[save.play.motion] ? save.play.motion : 'gentle';
+  ball.roll = G.control === 'ball' ? 0.6 : 0.09; ballModeReset(); ballModeHud(G.control === 'ball');
   if (mode === 'custom') {
     const c = save.custom, M = MODES.custom;
     M.events = c.events !== 'off' && Object.values(c.ev).some(Boolean); M.abilities = !!c.powers; M.second = !!c.second;
-    G.baseG = clamp(+c.gravity || 1, 0.4, 1.8); G.baseSize = clamp(+c.size || 1.2, 0.7, 1.6);
-    plat.size = plat.sizeTarget = G.baseSize; plat.setShape(SHAPES[c.shape] ? c.shape : 'square', true); plat.update(0);
+    const num = (k, lo, hi, d) => Number.isFinite(+c[k]) ? clamp(+c[k], lo, hi) : d;
+    G.baseG = num('gravity', 0.4, 1.8, 1); G.baseSize = num('size', 0.6, 1.8, BASE_SIZE);
+    Object.assign(PHYS, { tilt: num('tilt', 0.4, 1.6, 1), tiltW: num('tiltSpeed', 0.4, 2, 1), grip: num('grip', 0.3, 1.8, 1), bounce: num('bounce', 0, 2.5, 1), spin: num('spin', 0, 1, 0) * 0.6, breeze: num('breeze', 0, 1, 0) });
+    plat.size = plat.sizeTarget = G.baseSize; plat.setShape(SHAPES[c.shape] ? c.shape : 'square', true); plat.setSurface(c.surface, num('height', 0.2, 1.8, 1), true); plat.update(0);
     save.stats.customRuns++;
   }
   Object.assign(mods, { g: 1, mu: 0.65, windX: 0, windZ: 0, shrink: 1, yawRate: 0, wind: 0 });
@@ -2650,7 +2765,7 @@ function resumeGame() { if (FIGHT.on && FIGHT.online && G.state === 'fight') { U
 function resetToMenuWorld() {
   if (FIGHT.on) endFight();
   clearWorld(); TrailFX.clear(); resetPlatform(); resetBall(3); G.state = 'menu'; $('hud').classList.add('hidden');
-  Object.assign(mods, { g: 1, mu: 0.65, windX: 0, windZ: 0, shrink: 1, yawRate: 0, wind: 0 }); G.timeScale = 1; G.countdown = 0; G.baseG = 1; G.speed = 1;
+  Object.assign(mods, { g: 1, mu: 0.65, windX: 0, windZ: 0, shrink: 1, yawRate: 0, wind: 0 }); G.timeScale = 1; G.countdown = 0; G.baseG = 1; G.speed = 1; resetPhys(); plat.setSurface('flat', 1, true); G.control = 'arena'; ball.roll = 0.09; ballModeHud(false);
   for (const k in G.abil) G.abil[k].active = 0; resultsToken++;
 }
 function quitToMenu(to = 'menu') { resetToMenuWorld(); UI.stack = []; UI.show(to); UI.render(to); }
@@ -2754,7 +2869,7 @@ function spawnItem(type, opts = {}) {
     mesh = g;
   }
   mesh.traverse(o => { if (o.isMesh) o.castShadow = true; });
-  const it = { type, mesh, x: pt.x, z: pt.z, y: PH + 0.5, age: 0, life: opts.life || (type === 'coin' ? 14 : type === 'diamond' ? 7 : 10), spin: rand(0, TAU) };
+  const it = { type, mesh, x: pt.x, z: pt.z, y: plat.topY(pt.x, pt.z) + 0.5, age: 0, life: opts.life || (type === 'coin' ? 14 : type === 'diamond' ? 7 : 10), spin: rand(0, TAU) };
   mesh.position.set(it.x, it.y, it.z); mesh.scale.setScalar(0.01);
   plat.group.add(mesh); G.items.push(it); return it;
 }
@@ -2817,7 +2932,8 @@ function spawnTarget() {
   const rad = clamp(0.95 - G.targets * 0.035, 0.5, 0.95);
   const pt = randomSpot(0.25, 0.72, 2.4) || randomSpot(0.1, 0.7, 1.2) || { x: 1.5, z: 1.5 };
   const mesh = new THREE.Mesh(new THREE.CircleGeometry(1, 64), ringMaterial('#74d1aa'));
-  mesh.rotation.x = -Math.PI / 2; mesh.position.set(pt.x, PH + 0.012, pt.z); mesh.scale.setScalar(rad);
+  mesh.rotation.x = -Math.PI / 2; mesh.position.set(pt.x, plat.topY(pt.x, pt.z) + (plat.curved ? 0.05 : 0.012), pt.z); mesh.scale.setScalar(rad);
+  if (plat.curved) { const n = plat.normalAt(pt.x, pt.z, new THREE.Vector3()); mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2)); }
   plat.group.add(mesh);
   const m = { kind: 'target', mesh, x: pt.x, z: pt.z, rad, hold: 0, need: 1.1, age: 0 };
   G.markers.push(m); return m;
@@ -2833,7 +2949,7 @@ function spawnGate() {
   }));
   beam.position.y = 1.6; g.add(beam);
   ring.scale.setScalar(0.72);
-  g.position.set(pt.x, PH, pt.z); plat.group.add(g);
+  g.position.set(pt.x, plat.topY(pt.x, pt.z), pt.z); plat.group.add(g);
   const m = { kind: 'gate', mesh: g, ring, beam, x: pt.x, z: pt.z, rad: 0.72, age: 0 };
   G.markers.push(m); return m;
 }
@@ -3101,7 +3217,7 @@ function applyQuality() {
 
 
 // ---------------------------------------------------------------- more screens: closet, fight setup, custom rules, fight results
-const TAB_NAMES = { platform: 'Platforms', ball: 'Balls', hat: 'Hats', face: 'Faces', trail: 'Trails', sky: 'Skies' };
+const TAB_NAMES = { platform: 'Platforms', ball: 'Balls', hat: 'Hats', trail: 'Trails', sky: 'Skies' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 function applyEquip(tab, id) {
   if (tab === 'platform') plat.applySkin(id); else if (tab === 'ball') vis1.setSkin(id); else if (tab === 'hat') vis1.setHat(id);
@@ -3216,7 +3332,7 @@ Object.assign(UI, {
     for (const b of document.querySelectorAll('.oppCard')) b.classList.toggle('sel', b.dataset.opp === opp);
     $('cpuOpts').classList.toggle('hidden', opp !== 'cpu'); $('onlineOpts').classList.toggle('hidden', opp !== 'online');
     $('diffChips').innerHTML = Object.entries(FIGHT_DIFFS).map(([k, D]) => `<button class="foe ${save.fight.diff === k ? 'sel' : ''}" data-diff="${k}" style="--fc:${D.color}">
-      <span class="fb" style="background:${BALL_SKINS[D.look.ball].sw}"><img src="${faceUrl(D.look.face)}" alt=""></span><b>${D.who}</b><span>${D.name}</span><span class="rw"><span class="coinIcon sm"></span>${D.reward}</span>${save.beatCpu[k] ? '<i class="chk">✓</i>' : ''}</button>`).join('');
+      <span class="fb" style="background:${BALL_SKINS[D.look.ball].sw}"></span><b>${D.who}</b><span>${D.name}</span><span class="rw"><span class="coinIcon sm"></span>${D.reward}</span>${save.beatCpu[k] ? '<i class="chk">✓</i>' : ''}</button>`).join('');
     for (const b of $('diffChips').querySelectorAll('.foe')) b.onclick = () => { save.fight.diff = b.dataset.diff; persist(); Audio.click(); this.renderFight(); };
     const chips = (id, key, opts) => { $(id).innerHTML = opts.map(([v, n]) => `<button class="opt ${f[key] === v ? 'sel' : ''}" data-v="${v}">${n}</button>`).join('');
       for (const b of $(id).querySelectorAll('.opt')) b.onclick = () => { if (guest) { Audio.deny(); return; } const v = b.dataset.v; save.fight[key] = isNaN(+v) ? v : +v; persist(); Audio.click(); netSendCfg(); this.renderFight(); }; };
@@ -3254,8 +3370,8 @@ Object.assign(UI, {
     $('fovRibbonTxt').textContent = d.won ? 'Winner!' : 'So close';
     $('fovTitle').textContent = d.won ? pick(['You win!', 'Bonk-tastic!', 'Champion of the plate!', 'Undefeated! (today)']) : pick([`${F.names[op]} wins`, 'Rolled over...', 'Next time!']);
     $('fovSub').textContent = F.online ? 'online match' : `vs ${F.names[1]} · ${FIGHT_DIFFS[F.cfg.diff].name}`;
-    $('fovL').innerHTML = `<span class="fb" style="background:${BALL_SKINS[F.looks[0].ball].sw}">${F.looks[0].face !== 'none' ? `<img src="${faceUrl(F.looks[0].face)}" alt="">` : ''}</span><b></b>`;
-    $('fovR').innerHTML = `<span class="fb" style="background:${BALL_SKINS[F.looks[1].ball].sw}">${F.looks[1].face !== 'none' ? `<img src="${faceUrl(F.looks[1].face)}" alt="">` : ''}</span><b></b>`;
+    $('fovL').innerHTML = `<span class="fb" style="background:${BALL_SKINS[F.looks[0].ball].sw}"></span><b></b>`;
+    $('fovR').innerHTML = `<span class="fb" style="background:${BALL_SKINS[F.looks[1].ball].sw}"></span><b></b>`;
     $('fovL').querySelector('b').textContent = F.names[0]; $('fovR').querySelector('b').textContent = F.names[1];
     $('fovL').classList.toggle('win', F.winner === 0); $('fovR').classList.toggle('win', F.winner === 1);
     $('fovScore').textContent = `${F.score[0]} - ${F.score[1]}`;
@@ -3291,14 +3407,12 @@ Object.assign(UI, {
 });
 // a different camera for the custom screen, and the platform back to normal after
 const _renderMenu0 = UI.renderMenu.bind(UI);
-UI.renderMenu = function () { _renderMenu0(); if (G.state === 'menu' && !FIGHT.on) { if (plat.shape !== 'square') plat.setShape('square'); plat.size = plat.sizeTarget = BASE_SIZE; } };
+UI.renderMenu = function () { _renderMenu0(); if (G.state === 'menu' && !FIGHT.on) { if (plat.shape !== 'square') plat.setShape('square'); plat.size = plat.sizeTarget = BASE_SIZE; plat.setSurface('flat'); } };
 
 $('fightBtn').onclick = () => UI.go('fight');
 $('fPauseBtn').onclick = e => { e.stopPropagation(); pauseGame(); };
 $('fightGo').onclick = () => UI.fightGo();
 for (const b of document.querySelectorAll('.oppCard')) b.onclick = () => { if (net.role === 'guest' && net.up) return; save.fight.opp = b.dataset.opp; persist(); Audio.click(); UI.renderFight(); };
-$('tShrink').onclick = () => { if (net.role === 'guest') return; save.fight.shrink = !save.fight.shrink; persist(); Audio.click(); netSendCfg(); UI.renderFight(); };
-$('tPow').onclick = () => { if (net.role === 'guest') return; save.fight.powerups = !save.fight.powerups; persist(); Audio.click(); netSendCfg(); UI.renderFight(); };
 $('nameIn').oninput = e => { save.name = e.target.value.replace(/[<>&]/g, '').slice(0, 14); persist(); };
 $('hostBtn').onclick = () => { Audio.click(); hostRoom(); UI.renderNet(); };
 $('joinBtn').onclick = () => { Audio.click(); joinRoom($('codeIn').value); };
@@ -3311,15 +3425,229 @@ $('fovSetup').onclick = () => wipe(() => { endFight(); quitToMenu('fight'); });
 $('fovMenu').onclick = () => UI.toMenu();
 const dashBtnEl = $('dashBtn');
 dashBtnEl.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); dashTouch = true; dashKeyHeld = false; });
-$('cuGrav').oninput = e => { save.custom.gravity = +e.target.value; persist(); UI.renderCustom(); };
-$('cuSize').oninput = e => { save.custom.size = +e.target.value; persist(); UI.renderCustom(); };
-$('cuSpeed').oninput = e => { save.custom.speed = +e.target.value; persist(); UI.renderCustom(); };
-$('cuPow').onclick = () => { save.custom.powers = !save.custom.powers; persist(); Audio.click(); UI.renderCustom(); };
-$('cuSecond').onclick = () => { save.custom.second = !save.custom.second; persist(); Audio.click(); UI.renderCustom(); };
-$('cuLevels').onclick = () => { save.custom.levels = !save.custom.levels; persist(); Audio.click(); UI.renderCustom(); };
 $('cuReset').onclick = () => { save.custom = defaultSave().custom; persist(); Audio.back(); UI.renderCustom(); };
 $('cuPlay').onclick = () => UI.playCustom();
 setInterval(() => { if (UI.cur === 'fight' && net.up) UI.renderNet(); }, 1000);
+// ---------------------------------------------------------------- rule lists: custom games and fights
+// Each list is plain data (sliders, chips, toggles) drawn into a panel. Sliders update live
+// without redrawing, so dragging one never loses its grip.
+
+// little pictures for shapes (outline seen from above) and surfaces (seen from the side)
+const shapePic = k => {
+  const r = SHAPES[k].r; let mx = 0; for (const v of r) mx = Math.max(mx, v);
+  const pts = []; for (let i = 0; i < N; i += 3) pts.push(`${(12 + r[i] / mx * 10 * COS[i]).toFixed(1)},${(12 + r[i] / mx * 10 * SIN[i]).toFixed(1)}`);
+  return `<svg class="shapePic" viewBox="0 0 24 24"><path d="M${pts.join('L')}Z"/></svg>`;
+};
+const surfPic = k => {
+  const f = SURFACES[k].f, top = [];
+  for (let i = 0; i <= 24; i++) { const x = -1 + i / 12, rho = Math.abs(x); top.push(`${(1 + i).toFixed(1)},${(13 - f(rho, x * 0.9, 0.25) * 6).toFixed(1)}`); }
+  return `<svg class="shapePic" viewBox="0 0 26 24"><path d="M${top.join('L')}L25,17L1,17Z"/></svg>`;
+};
+const words = (lo, mid, hi, a = 0.85, b = 1.15) => v => `${v < a ? lo : v > b ? hi : mid} (${(+v).toFixed(2)}x)`;
+const pctOf = base => v => `${Math.round(v / base * 100)}%`;
+
+function rulesHtml(spec, vals) {
+  return spec.map(it => {
+    if (it.h) return `<div class="h3 rh">${it.h}</div>`;
+    if (it.type === 'html') return it.html(vals);
+    const dis = it.dis && it.dis(vals) ? ' dis' : '', sub = it.sub ? `<small>${typeof it.sub === 'function' ? it.sub(vals) : it.sub}</small>` : '';
+    if (it.type === 'chips') return `<div class="ruleRow${it.wide ? ' wide' : ''}${dis}" data-k="${it.k}"><label>${it.label}${sub}</label><div class="opts">${it.opts().map(([v, n, pic]) => `<button class="opt ${String(vals[it.k]) === String(v) ? 'sel' : ''}" data-v="${v}">${pic || ''}${n}</button>`).join('')}</div></div>`;
+    if (it.type === 'slider') return `<div class="ruleRow${dis}" data-k="${it.k}"><label>${it.label} <small class="val">${it.fmt(vals[it.k])}</small>${sub}</label><input type="range" min="${it.min}" max="${it.max}" step="${it.step}" value="${vals[it.k]}" aria-label="${it.label}"></div>`;
+    if (it.type === 'toggle') return `<div class="ruleRow${dis}" data-k="${it.k}"><label>${it.label}${sub}</label><button class="toggle ${vals[it.k] ? 'on' : ''}" aria-label="${it.label}"></button></div>`;
+    return '';
+  }).join('');
+}
+// changed(key, live): live is true while a slider is being dragged
+function bindRules(root, spec, vals, ro, changed) {
+  for (const row of root.querySelectorAll('.ruleRow[data-k]')) {
+    const it = spec.find(s => s.k === row.dataset.k); if (!it) continue;
+    if (it.type === 'chips') for (const b of row.querySelectorAll('.opt')) b.onclick = () => {
+      if (ro) { Audio.deny(); return; }
+      vals[it.k] = it.num ? +b.dataset.v : b.dataset.v; Audio.click(); changed(it.k, false);
+    };
+    else if (it.type === 'toggle') row.querySelector('.toggle').onclick = () => { if (ro) { Audio.deny(); return; } vals[it.k] = !vals[it.k]; Audio.click(); changed(it.k, false); };
+    else if (it.type === 'slider') {
+      const inp = row.querySelector('input'); inp.disabled = ro;
+      inp.oninput = () => { vals[it.k] = +inp.value; row.querySelector('.val').textContent = it.fmt(vals[it.k]); changed(it.k, true); };
+      inp.onchange = () => changed(it.k, false);
+    }
+  }
+}
+const PRESET_IC = {
+  classic: '<circle cx="12" cy="12" r="8"/><path d="M8 12h8"/>',
+  moon: '<path d="M16 4a8 8 0 1 0 4 12A7 7 0 0 1 16 4z"/>',
+  ice: '<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',
+  hill: '<path d="M2 19c4-10 16-10 20 0z"/>',
+  bowl: '<path d="M2 8c2 12 18 12 20 0"/><path d="M2 8h20"/>',
+  chaos: '<path d="M4 12l4-6 4 12 4-12 4 6"/>',
+  spin: '<path d="M19 12a7 7 0 1 1-3-5.7"/><path d="M16 2v5h5"/>',
+  wave: '<path d="M2 12c3-6 5-6 8 0s5 6 8 0 3-4 4-2"/>',
+  tiny: '<circle cx="12" cy="12" r="4"/>',
+  bonk: '<circle cx="8" cy="13" r="5"/><circle cx="17" cy="11" r="5"/>',
+  wind: '<path d="M3 9h12a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3"/>',
+  dice: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/>',
+};
+const presetHtml = list => list.map((p, i) => `<button class="preset" data-i="${i}" style="--pc:${p.c}"><svg viewBox="0 0 24 24">${PRESET_IC[p.ic]}</svg>${p.name}</button>`).join('');
+
+// ---- custom game ("Make Your Own")
+const CUSTOM_SPEC = [
+  { h: 'The floor' },
+  { k: 'shape', label: 'Shape', type: 'chips', wide: true, opts: () => ALL_SHAPES.map(k => [k, SHAPES[k].name, shapePic(k)]) },
+  { k: 'surface', label: 'Surface', type: 'chips', wide: true, sub: 'flat, a dome to roll off, a bowl to roll into...', opts: () => Object.keys(SURFACES).map(k => [k, SURFACES[k].name, surfPic(k)]) },
+  { k: 'height', label: 'Hill height', type: 'slider', min: 0.2, max: 1.8, step: 0.05, fmt: words('gentle', 'medium', 'tall'), dis: v => v.surface === 'flat' },
+  { k: 'size', label: 'Size', type: 'slider', min: 0.6, max: 1.8, step: 0.02, fmt: v => (v < 1.05 ? 'small ' : v < 1.4 ? 'normal ' : 'huge ') + pctOf(BASE_SIZE)(v) },
+  { k: 'spin', label: 'Spinning', type: 'slider', min: 0, max: 1, step: 0.05, fmt: v => v < 0.02 ? 'off' : v < 0.4 ? 'slow' : v < 0.75 ? 'medium' : 'fast!' },
+  { h: 'Tilting' },
+  { k: 'tilt', label: 'How far it tilts', type: 'slider', min: 0.4, max: 1.6, step: 0.05, fmt: words('a little', 'normal', 'a lot') },
+  { k: 'tiltSpeed', label: 'How fast it tilts', type: 'slider', min: 0.4, max: 2, step: 0.05, fmt: words('lazy', 'normal', 'snappy') },
+  { h: 'The ball' },
+  { k: 'gravity', label: 'Gravity', type: 'slider', min: 0.4, max: 1.8, step: 0.05, fmt: words('floaty', 'normal', 'heavy') },
+  { k: 'grip', label: 'Grip', type: 'slider', min: 0.3, max: 1.8, step: 0.05, fmt: words('icy', 'normal', 'sticky') },
+  { k: 'bounce', label: 'Bounce', type: 'slider', min: 0, max: 2.5, step: 0.1, fmt: words('thud', 'normal', 'boingy', 0.6, 1.4) },
+  { k: 'breeze', label: 'Breeze', type: 'slider', min: 0, max: 1, step: 0.05, fmt: v => v < 0.02 ? 'off' : v < 0.4 ? 'light' : v < 0.75 ? 'windy' : 'stormy' },
+  { k: 'speed', label: 'Game speed', type: 'slider', min: 0.6, max: 1.5, step: 0.05, fmt: words('chill', 'normal', 'zoomy') },
+  { h: 'The game' },
+  { k: 'events', label: 'Events', type: 'chips', opts: () => [['off', 'None'], ['few', 'A few'], ['normal', 'Normal'], ['lots', 'Loads']] },
+  { type: 'html', html: c => `<div class="evGrid ${c.events === 'off' ? 'off' : ''}" id="cuEv">${Object.entries(EVENTS).map(([id, E]) => `<button class="evT ${c.ev[id] ? 'on' : ''}" data-ev="${id}" style="--c:${E.color}"><svg viewBox="0 0 24 24">${EV_ICONS[id]}</svg>${E.name.replace('!', '')}</button>`).join('')}</div>` },
+  { k: 'coins', label: 'Coins', type: 'chips', opts: () => [['few', 'A few'], ['normal', 'Normal'], ['loads', 'Loads']] },
+  { k: 'powers', label: 'Power-ups', type: 'toggle' },
+  { k: 'second', label: 'Second chance', type: 'toggle' },
+  { k: 'levels', label: 'Levels', type: 'toggle', sub: 'gets harder, and the shape changes' },
+];
+const CUSTOM_PRESETS = [
+  { name: 'Classic', ic: 'classic', c: '#fff1de', v: {} },
+  { name: 'Moon walk', ic: 'moon', c: '#d8c6fb', v: { gravity: 0.45, size: 1.5, bounce: 1.8, shape: 'circle', events: 'few' } },
+  { name: 'Ice rink', ic: 'ice', c: '#b6dffd', v: { grip: 0.35, shape: 'oval', size: 1.4, tiltSpeed: 0.7 } },
+  { name: 'King of the hill', ic: 'hill', c: '#b4ecd4', v: { surface: 'dome', height: 1.1, shape: 'circle', size: 1.45, levels: false } },
+  { name: 'Salad bowl', ic: 'bowl', c: '#ffe8a6', v: { surface: 'bowl', height: 1.3, shape: 'flower', size: 1.3 } },
+  { name: 'Rollercoaster', ic: 'wave', c: '#ffd2b4', v: { surface: 'waves', height: 1.3, shape: 'pill', size: 1.4, speed: 1.1 } },
+  { name: 'Spin cycle', ic: 'spin', c: '#ffb7ca', v: { spin: 0.8, shape: 'plus', events: 'few' } },
+  { name: 'Tiny chaos', ic: 'chaos', c: '#ff9fae', v: { size: 0.75, events: 'lots', speed: 1.2, shape: 'star', breeze: 0.3 } },
+];
+function shuffleCustom() {
+  const c = Object.assign(defaultSave().custom, { ev: Object.assign({}, save.custom.ev) }), r = (a, b, s) => Math.round((a + Math.random() * (b - a)) / s) * s;
+  c.shape = pick(ALL_SHAPES); c.surface = Math.random() < 0.3 ? 'flat' : pick(Object.keys(SURFACES)); c.height = r(0.5, 1.4, 0.05);
+  c.size = r(0.9, 1.6, 0.02); c.spin = Math.random() < 0.7 ? 0 : r(0.1, 0.7, 0.05); c.tilt = r(0.7, 1.3, 0.05); c.tiltSpeed = r(0.6, 1.6, 0.05);
+  c.gravity = r(0.5, 1.5, 0.05); c.grip = r(0.4, 1.5, 0.05); c.bounce = r(0, 2, 0.1); c.breeze = Math.random() < 0.6 ? 0 : r(0.1, 0.6, 0.05);
+  c.speed = r(0.8, 1.3, 0.05); c.events = pick(['few', 'normal', 'lots']); c.coins = pick(['few', 'normal', 'loads']);
+  return c;
+}
+
+// ---- fights
+const MAP_NOTES = { still: 'stays flat', gentle: 'sways a little on its own', wobbly: 'sways, and now and then leans hard', wild: 'big leans, spinning, chaos' };
+const FIGHT_SPEC = [
+  { h: 'Match' },
+  { k: 'rounds', label: 'Rounds to win', type: 'chips', num: true, opts: () => [1, 2, 3, 5, 7].map(n => [n, String(n)]) },
+  { k: 'powerups', label: 'Power-ups', type: 'toggle', sub: 'heavy, zoom and super dash orbs' },
+  { h: 'Arena' },
+  { k: 'arena', label: 'Shape', type: 'chips', wide: true, opts: () => Object.entries(ARENAS).map(([k, n]) => [k, n, SHAPES[k] ? shapePic(k) : '']) },
+  { k: 'surface', label: 'Surface', type: 'chips', wide: true, sub: 'a dome is sumo on a hill, a bowl pulls you both into the middle', opts: () => Object.entries(FLOORS).map(([k, n]) => [k, n, SURFACES[k] ? surfPic(k) : '']) },
+  { k: 'height', label: 'Hill height', type: 'slider', min: 0.2, max: 1.8, step: 0.05, fmt: words('gentle', 'medium', 'tall'), dis: v => v.surface === 'flat' },
+  { k: 'size', label: 'Size', type: 'slider', min: 0.6, max: 1.7, step: 0.02, fmt: v => (v < 0.85 ? 'cozy ' : v < 1.2 ? 'normal ' : 'roomy ') + pctOf(1)(v) },
+  { h: 'Arena moves' },
+  { k: 'map', label: 'Motion', type: 'chips', sub: v => MAP_NOTES[v.map] || '', opts: () => Object.entries(MAP_MOTION).map(([k, M]) => [k, M.name]) },
+  { k: 'tilt', label: 'Sway strength', type: 'slider', min: 0, max: 2, step: 0.05, fmt: words('barely', 'normal', 'huge', 0.8, 1.2), dis: v => v.map === 'still' },
+  { k: 'lurch', label: 'Big leans', type: 'toggle', sub: 'with a warning first', dis: v => v.map === 'still' || v.map === 'gentle' },
+  { k: 'wind', label: 'Breeze', type: 'slider', min: 0, max: 1, step: 0.05, fmt: v => v < 0.02 ? 'off' : v < 0.4 ? 'light' : v < 0.75 ? 'windy' : 'stormy' },
+  { k: 'shrink', label: 'Floor shrinks if a round drags on', type: 'toggle' },
+  { k: 'shrinkAt', label: 'Starts shrinking after', type: 'slider', min: 8, max: 60, step: 1, fmt: v => `${Math.round(v)}s`, dis: v => !v.shrink },
+  { h: 'Fighters' },
+  { k: 'speed', label: 'Rolling speed', type: 'slider', min: 0.6, max: 1.6, step: 0.05, fmt: words('slow', 'normal', 'speedy') },
+  { k: 'grip', label: 'Grip', type: 'slider', min: 0.3, max: 1.8, step: 0.05, fmt: words('icy', 'normal', 'sticky') },
+  { k: 'gravity', label: 'Gravity', type: 'slider', min: 0.4, max: 1.8, step: 0.05, fmt: words('floaty', 'normal', 'heavy') },
+  { k: 'bonk', label: 'Bonk power', type: 'slider', min: 0.4, max: 2.4, step: 0.05, fmt: words('soft', 'normal', 'KA-BONK', 0.8, 1.3) },
+  { k: 'dash', label: 'Dash power', type: 'slider', min: 0, max: 2, step: 0.05, fmt: v => v < 0.02 ? 'no dashing' : words('short', 'normal', 'rocket')(v) },
+  { k: 'cooldown', label: 'Dash recharge', type: 'slider', min: 0.4, max: 3, step: 0.05, fmt: v => `${(DASH_CD * v).toFixed(1)}s`, dis: v => v.dash <= 0 },
+];
+const FIGHT_PRESETS = [
+  { name: 'Classic', ic: 'classic', c: '#fff1de', v: {} },
+  { name: 'Sumo hill', ic: 'hill', c: '#b4ecd4', v: { surface: 'dome', height: 1.0, arena: 'circle', map: 'still' } },
+  { name: 'Bowl brawl', ic: 'bowl', c: '#ffe8a6', v: { surface: 'bowl', height: 1.2, arena: 'circle', bonk: 1.5, size: 1.15 } },
+  { name: 'Ice fight', ic: 'ice', c: '#b6dffd', v: { grip: 0.35, arena: 'octagon', speed: 1.15 } },
+  { name: 'Moon bonk', ic: 'moon', c: '#d8c6fb', v: { gravity: 0.5, bonk: 1.4, size: 1.3 } },
+  { name: 'Super bonk', ic: 'bonk', c: '#ff9fae', v: { bonk: 2.1, dash: 1.4, cooldown: 0.7 } },
+  { name: 'Tiny plate', ic: 'tiny', c: '#ffd2b4', v: { arena: 'tiny', size: 0.8, shrink: false } },
+  { name: 'Stormy seas', ic: 'wave', c: '#b6dffd', v: { surface: 'waves', height: 1.2, map: 'wobbly', wind: 0.45, arena: 'pill' } },
+  { name: 'Total chaos', ic: 'chaos', c: '#ffb7ca', v: { arena: 'random', surface: 'random', map: 'wild', wind: 0.3, bonk: 1.4 } },
+];
+function shuffleFight() {
+  const r = (a, b, s) => Math.round((a + Math.random() * (b - a)) / s) * s;
+  return { arena: pick(Object.keys(ARENAS)), surface: Math.random() < 0.3 ? 'flat' : pick(Object.keys(FLOORS)), height: r(0.5, 1.4, 0.05), size: r(0.8, 1.4, 0.02),
+    map: pick(Object.keys(MAP_MOTION)), tilt: r(0.6, 1.5, 0.05), wind: Math.random() < 0.6 ? 0 : r(0.1, 0.5, 0.05), speed: r(0.8, 1.3, 0.05), grip: r(0.5, 1.4, 0.05),
+    gravity: r(0.6, 1.4, 0.05), bonk: r(0.8, 2, 0.05), dash: r(0.6, 1.6, 0.05), cooldown: r(0.6, 1.5, 0.05) };
+}
+
+// preview the arena or floor behind the panel while the rules change
+function previewFloor(shape, surface, height, size) {
+  if (G.state !== 'menu' || FIGHT.on) return;
+  if (SHAPES[shape] && plat.shape !== shape) plat.setShape(shape);
+  plat.setSurface(SURFACES[surface] ? surface : 'flat', height);
+  plat.sizeTarget = size; plat.size = size;
+}
+let netCfgT = 0;
+Object.assign(UI, {
+  renderCustom() {
+    const c = save.custom;
+    for (const [k, d] of Object.entries(defaultSave().custom)) if (c[k] === undefined) c[k] = d;
+    $('cuPresets').innerHTML = presetHtml(CUSTOM_PRESETS);
+    for (const b of $('cuPresets').querySelectorAll('.preset')) b.onclick = () => {
+      const P = CUSTOM_PRESETS[+b.dataset.i]; save.custom = Object.assign(defaultSave().custom, { ev: save.custom.ev }, P.v); persist(); Audio.click(); toast({ name: P.name + ' rules loaded', icon: 'beaker', color: P.c, plain: true }); this.renderCustom();
+    };
+    const body = $('cuBody'), y = body.parentElement.scrollTop;
+    body.innerHTML = rulesHtml(CUSTOM_SPEC, c);
+    bindRules(body, CUSTOM_SPEC, c, false, (k, live) => {
+      persist(); previewFloor(c.shape, c.surface, c.height, c.size);
+      if (!live) this.renderCustom();
+    });
+    for (const b of body.querySelectorAll('.evT')) b.onclick = () => { c.ev[b.dataset.ev] = !c.ev[b.dataset.ev]; persist(); Audio.click(); this.renderCustom(); };
+    body.parentElement.scrollTop = y;
+    previewFloor(c.shape, c.surface, c.height, c.size);
+  },
+  renderFight() {
+    const guest = net.role === 'guest' && net.up, f = guest ? (net.hostCfg || cleanCfg({})) : save.fight;
+    for (const [k, d] of Object.entries(defaultSave().fight)) if (f[k] === undefined) f[k] = d;
+    const opp = guest ? 'online' : save.fight.opp;
+    for (const b of document.querySelectorAll('.oppCard')) b.classList.toggle('sel', b.dataset.opp === opp);
+    $('cpuOpts').classList.toggle('hidden', opp !== 'cpu'); $('onlineOpts').classList.toggle('hidden', opp !== 'online');
+    $('diffChips').innerHTML = Object.entries(FIGHT_DIFFS).map(([k, D]) => `<button class="foe ${save.fight.diff === k ? 'sel' : ''}" data-diff="${k}" style="--fc:${D.color}">
+      <span class="fb" style="background:${BALL_SKINS[D.look.ball].sw}"></span><b>${D.who}</b><span>${D.name}</span><span class="rw"><span class="coinIcon sm"></span>${D.reward}</span>${save.beatCpu[k] ? '<i class="chk">✓</i>' : ''}</button>`).join('');
+    for (const b of $('diffChips').querySelectorAll('.foe')) b.onclick = () => { save.fight.diff = b.dataset.diff; persist(); Audio.click(); this.renderFight(); };
+    $('fightRules').classList.toggle('ro', guest);
+    $('fPresets').innerHTML = presetHtml(FIGHT_PRESETS) + `<button class="preset" data-shuffle="1" style="--pc:#fff6ea"><svg viewBox="0 0 24 24">${PRESET_IC.dice}</svg>Shuffle!</button>`;
+    const apply = v => { const keep = { opp: save.fight.opp, diff: save.fight.diff, rounds: save.fight.rounds, powerups: save.fight.powerups }; save.fight = Object.assign(defaultSave().fight, keep, v); persist(); netSendCfg(); this.renderFight(); };
+    for (const b of $('fPresets').querySelectorAll('.preset')) b.onclick = () => {
+      if (guest) { Audio.deny(); return; } Audio.click();
+      if (b.dataset.shuffle) apply(shuffleFight()); else { const P = FIGHT_PRESETS[+b.dataset.i]; apply(P.v); toast({ name: P.name + ' rules loaded', icon: 'bonk', color: P.c, plain: true }); }
+    };
+    const body = $('fBody'), sc = body.closest('.scroll'), y = sc ? sc.scrollTop : 0;
+    body.innerHTML = rulesHtml(FIGHT_SPEC, f);
+    bindRules(body, FIGHT_SPEC, f, guest, (k, live) => {
+      persist();
+      const now = performance.now(); if (!live || now - netCfgT > 150) { netCfgT = now; netSendCfg(); }
+      previewFloor(SHAPES[f.arena] ? f.arena : 'circle', f.surface === 'random' ? 'flat' : f.surface, f.height, 1.12 * f.size);
+      if (!live) this.renderFight();
+    });
+    if (sc) sc.scrollTop = y;
+    previewFloor(SHAPES[f.arena] ? f.arena : 'circle', f.surface === 'random' ? 'flat' : f.surface, f.height, 1.12 * f.size);
+    this.renderNet();
+  },
+});
+$('cuShuffle').onclick = () => { save.custom = shuffleCustom(); persist(); Audio.click(); UI.renderCustom(); };
+
+// ---- who you control in the main game (shown on the mode screen and in Make Your Own)
+const CTL_SPEC = [
+  { k: 'control', label: 'You control', type: 'chips', opts: () => [['arena', 'The arena'], ['ball', 'The ball']], sub: v => v.control === 'ball' ? 'WASD rolls the ball, Space dashes' : 'WASD tilts the floor' },
+  { k: 'motion', label: 'The arena moves', type: 'chips', opts: () => Object.entries(MAP_MOTION).map(([k, M]) => [k, M.name]), sub: v => MAP_NOTES[v.motion] || '', dis: v => v.control !== 'ball' },
+];
+function renderCtl(id) {
+  const el = $(id); if (!el) return;
+  const v = save.play; el.innerHTML = rulesHtml(CTL_SPEC, v);
+  bindRules(el, CTL_SPEC, v, false, () => { persist(); renderCtl('ctlRow'); renderCtl('cuCtl'); });
+}
+const _renderModes1 = UI.renderModes;
+UI.renderModes = function () { _renderModes1.call(this); renderCtl('ctlRow'); };
+const _renderCustom1 = UI.renderCustom;
+UI.renderCustom = function () { _renderCustom1.call(this); renderCtl('cuCtl'); };
 // ---------------------------------------------------------------- per-frame game logic
 const tmpLocal = new THREE.Vector3();
 function updateGame(dt) {
@@ -3379,7 +3707,7 @@ function updateGame(dt) {
 
   // ball in the platform's frame (for items, edges and markers)
   tmpLocal.copy(ball.p).applyMatrix4(platInv);
-  const onTop = tmpLocal.y > PH - 0.05 && plat.inside(tmpLocal.x, tmpLocal.z);
+  const onTop = tmpLocal.y > plat.topY(tmpLocal.x, tmpLocal.z) - 0.05 && plat.inside(tmpLocal.x, tmpLocal.z);
   const edgeDist = plat.closest(tmpLocal.x, tmpLocal.z, _c2);
   const edgeNow = onTop && edgeDist < 0.95 && ball.contactT < 0.2;
   G.edge = edgeNow; if (edgeNow) G.edgeTime += gdt;
@@ -3444,7 +3772,7 @@ function updateGame(dt) {
       if (inside && Math.floor(was * 6) !== Math.floor(m.hold * 6)) Audio.tick(m.hold / m.need);
       m.mesh.material.uniforms.uFill.value = m.hold / m.need;
       if (m.hold >= m.need) {
-        G.targets++; _v2.set(m.x, PH, m.z).applyMatrix4(platM);
+        G.targets++; _v2.set(m.x, plat.topY(m.x, m.z), m.z).applyMatrix4(platM);
         const pts = Math.round((100 + 60 * (1 - Math.min(1, m.age / 8))) * effectiveMult());
         addScore(pts); popup(_v2, '+' + pts, '#b4ecd4', 1.25); Particles.burst(_v2, 0xb4ecd4, 26, 3.5, 0.2); Audio.checkpoint();
         G.timer += Math.max(2.5, 5 - G.targets * 0.12); G.chain += 2; G.chainT = 3.2; G.mult = Math.min(8, 1 + Math.floor(G.chain / 3)); G.maxMult = Math.max(G.maxMult, effectiveMult());
@@ -3457,7 +3785,7 @@ function updateGame(dt) {
       m.ring.material.uniforms.uT.value = m.age; m.beam.material.uniforms.uT.value = m.age;
       m.ring.rotation.z = m.age;
       if (d < m.rad && ball.contactT < 0.35) {
-        G.gates++; _v2.set(m.x, PH + 0.5, m.z).applyMatrix4(platM);
+        G.gates++; _v2.set(m.x, plat.topY(m.x, m.z) + 0.5, m.z).applyMatrix4(platM);
         const pts = 120 * effectiveMult(); addScore(pts); popup(_v2, '+' + pts, '#d8c6fb', 1.25); Particles.burst(_v2, 0xd8c6fb, 30, 4, 0.2); Audio.checkpoint();
         G.timer += Math.max(3.2, 6 - G.gates * 0.15); G.chain += 1; G.chainT = 3.2; G.mult = Math.min(8, 1 + Math.floor(G.chain / 3)); G.maxMult = Math.max(G.maxMult, effectiveMult());
         plat.group.remove(m.mesh); G.markers.splice(i, 1); spawnGate();
@@ -3470,7 +3798,7 @@ function updateGame(dt) {
   }
 
   // falling off
-  if (G.state === 'playing' && (ball.p.y < -3.2 || (tmpLocal.y < -PH - 0.6 && !onTop))) {
+  if (G.state === 'playing' && (ball.p.y < -3.2 || (tmpLocal.y < -PH + plat.hMin - 0.6 && !onTop))) {
     G.state = 'falling'; G.fallT = 0; Audio.fall(); shake(0.15); save.stats.falls++;
   }
   if (G.state === 'falling') {
@@ -3495,6 +3823,69 @@ function screenAngle(a) {
   return Math.atan2(-(_v2.y - _v1.y) * innerHeight, (_v2.x - _v1.x) * innerWidth);
 }
 
+// ---------------------------------------------------------------- "you control the ball" (main game)
+// The platform tilts itself (still / gentle / wobbly / wild, like the fight arena) and WASD rolls
+// the ball directly; Space dashes. Coins, rings, gates and events all work the same.
+const BM = { t: 0, lurch: null, nextLurch: 9, dashCd: 0, tilt: [0, 0], push: { x: 0, z: 0, a: 0, max: 0 } };
+const BM_DASH_CD = 1.5;
+function ballModeOn() { return G.control === 'ball' && (G.state === 'playing' || G.state === 'falling'); }
+function ballModeReset() {
+  BM.t = Math.random() * 50; BM.lurch = null; BM.nextLurch = 8 + Math.random() * 4; BM.dashCd = 0; BM.tilt = [0, 0];
+  $('fhWarn').classList.remove('on');
+}
+// once per frame: the arena's own motion, the dash, and the HUD bits
+function ballModeFrame(dt) {
+  const M = MAP_MOTION[G.motion] || MAP_MOTION.gentle;
+  const hard = 1 + 0.07 * Math.max(0, (G.level || 1) - 1);       // it gets livelier as you level up
+  BM.t += dt * M.sp * (0.9 + 0.1 * hard);
+  const t = BM.t, amp = M.amp * Math.min(1.8, hard);
+  let tx = amp * (Math.sin(t * 0.53) + 0.6 * Math.sin(t * 1.31 + 1.7)) / 1.6;
+  let tz = amp * (Math.sin(t * 0.71 + 0.4) + 0.6 * Math.sin(t * 1.07 + 2.9)) / 1.6;
+  if (M.lurch && G.state === 'playing' && G.countdown <= 0) {
+    BM.nextLurch -= dt;
+    if (!BM.lurch && BM.nextLurch <= 0) { BM.lurch = { dir: Math.random() * TAU, t: 0, warn: 1.1, dur: 1.4, k: 0.15 + Math.random() * 0.06 }; BM.nextLurch = M.lurch * (0.9 + Math.random() * 0.6) / Math.min(1.6, hard); Audio.warn(); showLurch(BM.lurch.dir); }
+    if (BM.lurch) {
+      const L = BM.lurch; L.t += dt;
+      if (L.t > L.warn) { const e = smooth((L.t - L.warn) / 0.25) * smooth((L.warn + L.dur - L.t) / 0.35); tx += Math.sin(L.dir) * L.k * e; tz += -Math.cos(L.dir) * L.k * e; }
+      if (L.t > L.warn + L.dur) { BM.lurch = null; $('fhWarn').classList.remove('on'); }
+    }
+  }
+  BM.yaw = M.spin && G.state === 'playing' ? M.spin * 0.6 * Math.sin(t * 0.21) : 0;
+  BM.tilt[0] = tx; BM.tilt[1] = tz;
+  // dash: Space or Shift (J, K and L stay the power-up keys), or the touch button
+  BM.dashCd = Math.max(0, BM.dashCd - dt);
+  const d = keys.has('Space') || keys.has('ShiftLeft') || keys.has('ShiftRight') || dashTouch;
+  const want = d && !BM.held; BM.held = d; dashTouch = false;
+  if (want && G.state === 'playing' && G.countdown <= 0) ballModeDash();
+  const k = 1 - BM.dashCd / BM_DASH_CD;
+  $('mDash').style.setProperty('--cd', k.toFixed(3)); $('mDash').classList.toggle('ready', BM.dashCd <= 0);
+  $('dashBtn').style.setProperty('--cd', k.toFixed(3)); $('dashBtn').classList.toggle('ready', BM.dashCd <= 0);
+}
+function ballModeDash() {
+  if (BM.dashCd > 0 || ball.contactT > 0.2) return;
+  const inp = readInput(); let w = screenToWorld(inp.x, inp.y, 1), dx = w.x, dz = w.z, l = Math.hypot(dx, dz);
+  if (l < 0.2) { dx = ball.v.x; dz = ball.v.z; l = Math.hypot(dx, dz); }
+  if (l < 0.2) return;
+  ball.v.x = ball.v.x * 0.35 + dx / l * DASH_V * 0.9; ball.v.z = ball.v.z * 0.35 + dz / l * DASH_V * 0.9;
+  BM.dashCd = BM_DASH_CD; _v2.copy(ball.p); Particles.burst(_v2, 0xffffff, 10, 1.6, 0.12, 0.6, 0.4); Audio.dash();
+}
+// one physics substep (called from physicsStep)
+function ballModeStep(dt, input) {
+  let tx = BM.tilt[0], tz = BM.tilt[1];
+  if (G.abil.stab.active > 0) { tx *= 0.45; tz *= 0.45; }
+  platState.yaw += (BM.yaw || 0) * dt;
+  platformStep(dt, tx, tz, 6 * PHYS.tiltW);
+  const P = BM.push, can = G.state === 'playing' && G.countdown <= 0 && ball.contactT < 0.2;
+  const w = screenToWorld(input.x, input.y, 1);
+  P.x = can ? w.x : 0; P.z = can ? w.z : 0; P.a = FIGHT_PUSH; P.max = FIGHT_VMAX;
+  ball.roll = 0.6;
+  ballStep(ball, dt, P);
+}
+function ballModeHud(on) {
+  $('mDash').classList.toggle('hidden', !on || IS_TOUCH);
+  $('dashBtn').classList.toggle('hidden', !(on || FIGHT.on) || !IS_TOUCH);
+  if (!on) { $('fhWarn').classList.remove('on'); BM.lurch = null; }
+}
 // ---------------------------------------------------------------- HUD
 let hudCache = {};
 function setText(id, v) { if (hudCache[id] !== v) { hudCache[id] = v; $(id).textContent = v; } }
@@ -3524,10 +3915,10 @@ function updateHUD() {
 // Against the computer the opponent is an AI ball. Online, the host's computer runs the
 // physics for both balls and the guest sends its controls and receives snapshots.
 const FIGHT_DIFFS = {
-  sleepy: { name: 'Sleepy', who: 'Snoozy', acc: 0.55, react: 0.34, dash: 0.25, caution: 1.45, aim: 0.55, reward: 30, look: { ball: 'tennis', hat: 'none', face: 'sleepy', trail: 'bubbles' }, color: '#b6dffd' },
-  normal: { name: 'Normal', who: 'Bonky', acc: 0.8, react: 0.17, dash: 0.6, caution: 1.2, aim: 0.25, reward: 60, look: { ball: 'melon', hat: 'party', face: 'happy', trail: 'stars' }, color: '#b4ecd4' },
-  feisty: { name: 'Feisty', who: 'Feisty Fern', acc: 0.94, react: 0.09, dash: 0.9, caution: 1.0, aim: 0.12, reward: 100, look: { ball: 'obsidian', hat: 'cat', face: 'grumpy', trail: 'hearts' }, color: '#ffe8a6' },
-  menace: { name: 'Menace', who: 'The Menace', acc: 1.0, react: 0.035, dash: 1.0, caution: 0.85, aim: 0.04, reward: 170, look: { ball: 'holo', hat: 'crown', face: 'cool', trail: 'confetti' }, color: '#ffb7ca' },
+  sleepy: { name: 'Sleepy', who: 'Snoozy', acc: 0.55, react: 0.34, dash: 0.25, caution: 1.45, aim: 0.55, reward: 30, look: { ball: 'tennis', hat: 'none', face: 'none', trail: 'bubbles' }, color: '#b6dffd' },
+  normal: { name: 'Normal', who: 'Bonky', acc: 0.8, react: 0.17, dash: 0.6, caution: 1.2, aim: 0.25, reward: 60, look: { ball: 'melon', hat: 'party', face: 'none', trail: 'stars' }, color: '#b4ecd4' },
+  feisty: { name: 'Feisty', who: 'Feisty Fern', acc: 0.94, react: 0.09, dash: 0.9, caution: 1.0, aim: 0.12, reward: 100, look: { ball: 'obsidian', hat: 'cat', face: 'none', trail: 'hearts' }, color: '#ffe8a6' },
+  menace: { name: 'Menace', who: 'The Menace', acc: 1.0, react: 0.035, dash: 1.0, caution: 0.85, aim: 0.04, reward: 170, look: { ball: 'holo', hat: 'crown', face: 'none', trail: 'confetti' }, color: '#ffb7ca' },
 };
 const MAP_MOTION = {
   still:  { name: 'Still', amp: 0, sp: 0, lurch: 0, spin: 0 },
@@ -3535,7 +3926,16 @@ const MAP_MOTION = {
   wobbly: { name: 'Wobbly', amp: 0.1, sp: 1, lurch: 9, spin: 0 },
   wild:   { name: 'Wild', amp: 0.13, sp: 1.25, lurch: 6, spin: 0.35 },
 };
-const ARENAS = { circle: 'Disc', square: 'Square', hexagon: 'Hexagon', octagon: 'Octagon', star: 'Star', plus: 'Cross', random: 'Surprise me' };
+const ARENAS = Object.assign(Object.fromEntries(ALL_SHAPES.map(k => [k, SHAPES[k].name])), { random: 'Surprise me' });
+const FLOORS = Object.assign(Object.fromEntries(Object.entries(SURFACES).map(([k, S]) => [k, S.name])), { random: 'Surprise me' });
+// every fight rule, with its limits (also used to check rules that arrive over the network)
+const FIGHT_NUM = { size: [0.6, 1.7, 1], height: [0.2, 1.8, 1], gravity: [0.4, 1.8, 1], grip: [0.3, 1.8, 1], speed: [0.6, 1.6, 1], dash: [0, 2, 1], bonk: [0.4, 2.4, 1], tilt: [0, 2, 1], shrinkAt: [8, 60, 18], cooldown: [0.4, 3, 1], wind: [0, 1, 0] };
+function normFight(f) {
+  f = f || {}; const o = { rounds: [1, 2, 3, 5, 7].includes(f.rounds) ? f.rounds : 3, arena: ARENAS[f.arena] ? f.arena : 'circle', surface: FLOORS[f.surface] ? f.surface : 'flat',
+    map: MAP_MOTION[f.map] ? f.map : 'gentle', shrink: f.shrink !== false, powerups: f.powerups !== false, lurch: f.lurch !== false };
+  for (const [k, [lo, hi, d]] of Object.entries(FIGHT_NUM)) o[k] = Number.isFinite(+f[k]) && f[k] !== null && f[k] !== '' ? clamp(+f[k], lo, hi) : d;
+  return o;
+}
 const FIGHT_PUSH = 10.5, FIGHT_VMAX = 5.0, DASH_V = 6.6, DASH_CD = 1.6;
 const FPOW = {
   heavy: { name: 'Heavy!', color: '#d8c6fb', dur: 7, desc: 'harder to push' },
@@ -3553,8 +3953,7 @@ const myIdx = () => FIGHT.role === 'guest' ? 1 : 0;
 
 function fightConfig() {
   const f = save.fight;
-  return { opp: f.opp, diff: FIGHT_DIFFS[f.diff] ? f.diff : 'normal', rounds: [1, 2, 3, 5].includes(f.rounds) ? f.rounds : 3, arena: ARENAS[f.arena] ? f.arena : 'circle',
-    map: MAP_MOTION[f.map] ? f.map : 'gentle', shrink: f.shrink !== false, powerups: f.powerups !== false };
+  return Object.assign(normFight(f), { opp: f.opp, diff: FIGHT_DIFFS[f.diff] ? f.diff : 'normal' });
 }
 // starts a match. online: { role, cfg, names, looks } from the network layer
 function startFight(online) {
@@ -3575,7 +3974,8 @@ function startFight(online) {
     F.looks = [myLook(), look];
   }
   vis1.setLook(F.looks[0]); vis2.setLook(F.looks[1]); vis2.show(true);
-  Object.assign(mods, { g: 1, mu: 0.65, windX: 0, windZ: 0, shrink: 1, yawRate: 0, wind: 0 });
+  Object.assign(mods, { g: F.cfg.gravity, mu: 0.65, windX: 0, windZ: 0, shrink: 1, yawRate: 0, wind: 0 });
+  resetPhys(); PHYS.grip = F.cfg.grip; PHYS.breeze = F.cfg.wind;
   G.state = 'fight'; G.mode = 'fight'; G.countdown = 0; G.timeScale = 1;
   for (const k in G.abil) G.abil[k].active = 0;
   save.stats.fights++; if (online) save.stats.online++; persist();
@@ -3598,7 +3998,7 @@ function arenaShape(n) {
   return opts[(n * 7 + Math.floor(Math.random() * 6)) % opts.length];
 }
 // a new round: both balls back on their spots, a countdown, then go
-function nextRound(shapeFromHost) {
+function nextRound(shapeFromHost, surfFromHost) {
   const F = FIGHT;
   F.round++; F.roundT = 0; F.phase = 'count'; F.cd = TEST ? 0 : 3 * CD_STEP; F.phaseT = 0;
   F.falling = [false, false]; F.fellAt = [-1, -1]; F.dashCd = [0, 0]; F.dashing = [0, 0]; F.pow = [{}, {}];
@@ -3606,17 +4006,18 @@ function nextRound(shapeFromHost) {
   F.nextLurch = MAP_MOTION[F.cfg.map].lurch ? 6 + Math.random() * 3 : 1e9; F.nextItem = 5 + Math.random() * 3;
   for (const it of F.items) plat.group.remove(it.mesh); F.items = [];
   const shape = shapeFromHost || arenaShape(F.round);
+  const surf = surfFromHost || (F.cfg.surface === 'random' ? pick(Object.keys(SURFACES).filter(k => k !== 'flat' || Math.random() < 0.3)) : F.cfg.surface);
   platState.ax = platState.az = platState.vax = platState.vaz = 0; platState.yaw = 0; platState.yawRate = 0;
-  plat.size = plat.sizeTarget = 1.12; plat.shrink = 1; plat.setShape(shape, true); plat.update(0); composePlatform(); platPrev.copy(platM);
+  plat.size = plat.sizeTarget = 1.12 * F.cfg.size; plat.shrink = 1; plat.sMul = 1; plat.setShape(shape, true); plat.setSurface(surf, F.cfg.height, true); plat.update(0); composePlatform(); platPrev.copy(platM);
   const R = Math.min(plat.radiusAt(Math.PI / 2), plat.radiusAt(-Math.PI / 2)) * 0.55;
   for (const [i, b] of balls().entries()) {
-    b.p.set(0, PH + BALL_R + 0.6, i === 0 ? R : -R); b.v.set(0, 0, 0); b.w.set(0, 0, 0); b.q.identity();
+    b.p.set(0, plat.topY(0, i === 0 ? R : -R) + BALL_R + 0.6, i === 0 ? R : -R); b.v.set(0, 0, 0); b.w.set(0, 0, 0); b.q.identity();
     b.active = true; b.contact = false; b.contactT = 1; b.topT = 9; b.bounceT = 9; b.roll = 0.09;
   }
   F.ai0 = null; F.ai = { t: 0, op: new THREE.Vector3(), ov: new THREE.Vector3(), mood: 'hunt', moodT: 0, sayT: 3 + Math.random() * 3, wiggle: Math.random() * TAU };
   $('fhRound').textContent = 'Round ' + F.round; $('fhWarn').classList.remove('on');
   if (F.cd > 0) { showCount('3'); Audio.count(3); } else { $('countdown').textContent = ''; }
-  if (F.role === 'host') netEvent({ t: 'round', n: F.round, shape, score: F.score });
+  if (F.role === 'host') netEvent({ t: 'round', n: F.round, shape, surf, score: F.score });
   hudPips();
 }
 function hudPips() {
@@ -3646,11 +4047,12 @@ function mapTilt(dt) {
   const F = FIGHT, M = MAP_MOTION[F.cfg.map];
   F.mapT += dt * M.sp;
   const t = F.mapT;
-  let tx = M.amp * (Math.sin(t * 0.53) + 0.6 * Math.sin(t * 1.31 + 1.7)) / 1.6;
-  let tz = M.amp * (Math.sin(t * 0.71 + 0.4) + 0.6 * Math.sin(t * 1.07 + 2.9)) / 1.6;
+  const amp = M.amp * F.cfg.tilt;
+  let tx = amp * (Math.sin(t * 0.53) + 0.6 * Math.sin(t * 1.31 + 1.7)) / 1.6;
+  let tz = amp * (Math.sin(t * 0.71 + 0.4) + 0.6 * Math.sin(t * 1.07 + 2.9)) / 1.6;
   // sudden death: long rounds get wobblier
   if (F.phase === 'fight' && F.roundT > 40) { const sd = Math.min(1, (F.roundT - 40) / 20), a = 0.06 * sd; tx = tx * (1 + sd) + a * Math.sin(t * 0.9); tz = tz * (1 + sd) + a * Math.cos(t * 0.77); }
-  if (F.phase === 'fight' && M.lurch) {
+  if (F.phase === 'fight' && M.lurch && F.cfg.lurch) {
     F.nextLurch -= dt;
     if (!F.lurch && F.nextLurch <= 0) {
       F.lurch = { dir: Math.random() * TAU, t: 0, warn: 1.1, dur: 1.4, k: 0.17 + Math.random() * 0.06 };
@@ -3682,7 +4084,7 @@ function fightPhysics(dt, tilt) {
     const w = screenToWorld(c.x, c.y, i === 1 && F.online ? -1 : 1);
     const canPush = F.phase === 'fight' && b.contactT < 0.2 && !F.falling[i];
     P.x = canPush ? w.x : 0; P.z = canPush ? w.z : 0;
-    P.a = FIGHT_PUSH * (pw.zoom > 0 ? 1.35 : 1); P.max = FIGHT_VMAX * (pw.zoom > 0 ? 1.35 : 1);
+    P.a = FIGHT_PUSH * F.cfg.speed * (pw.zoom > 0 ? 1.35 : 1); P.max = FIGHT_VMAX * F.cfg.speed * (pw.zoom > 0 ? 1.35 : 1);
     b.roll = 0.6; // fighters grip the floor a little more, so they stop when you let go
     ballStep(b, dt, P);
   }
@@ -3701,8 +4103,8 @@ function collideBalls() {
   if (vrel >= 0) return;
   const F = FIGHT;
   // a bonk shoves harder than plain physics would, and a dash bonk harder still
-  const boost = clamp(-vrel * 0.45, 0, 3) + (F.dashing[0] > 0 || F.dashing[1] > 0 ? 1.6 : 0);
-  const j = (-(1 + 0.7) * vrel + boost) / inv;
+  const boost = (clamp(-vrel * 0.45, 0, 3) + (F.dashing[0] > 0 || F.dashing[1] > 0 ? 1.6 : 0)) * F.cfg.bonk;
+  const j = (-(1 + clamp(0.7 * Math.sqrt(F.cfg.bonk), 0.35, 1)) * vrel + boost) / inv;
   a.v.addScaledVector(_bn, -j / ma); b.v.addScaledVector(_bn, j / mb);
   // keep both on the floor: a bonk pushes sideways, never up
   a.v.y = Math.min(a.v.y, 0.5); b.v.y = Math.min(b.v.y, 0.5);
@@ -3728,22 +4130,22 @@ function bonkFx(x, y, z, s) {
 }
 function doDash(i, dirx, dirz) {
   const F = FIGHT, b = balls()[i];
-  if (F.dashCd[i] > 0 || F.phase !== 'fight' || F.falling[i] || b.contactT > 0.2) return false;
+  if (F.dashCd[i] > 0 || F.phase !== 'fight' || F.falling[i] || b.contactT > 0.2 || F.cfg.dash <= 0) return false;
   let l = Math.hypot(dirx, dirz);
   if (l < 0.2) { dirx = b.v.x; dirz = b.v.z; l = Math.hypot(dirx, dirz); }
   if (l < 0.2) { const o = balls()[1 - i]; dirx = o.p.x - b.p.x; dirz = o.p.z - b.p.z; l = Math.hypot(dirx, dirz) || 1; }
-  const k = (F.pow[i].spring > 0 ? 1.3 : 1) * DASH_V;
+  const k = (F.pow[i].spring > 0 ? 1.3 : 1) * DASH_V * F.cfg.dash;
   // the dash replaces most of the current motion with a burst the way you aim
   const keep = 0.35;
   b.v.x = b.v.x * keep + dirx / l * k; b.v.z = b.v.z * keep + dirz / l * k;
-  F.dashCd[i] = F.pow[i].spring > 0 ? DASH_CD * 0.45 : DASH_CD; F.dashing[i] = 0.3; F.stats.dashes[i]++;
+  F.dashCd[i] = (F.pow[i].spring > 0 ? DASH_CD * 0.45 : DASH_CD) * F.cfg.cooldown; F.dashing[i] = 0.3; F.stats.dashes[i]++;
   _v2.copy(b.p); Particles.burst(_v2, 0xffffff, 10, 1.6, 0.12, 0.6, 0.4); Audio.dash();
   netEvent({ t: 'dash', i });
   return true;
 }
 
 // ---- the computer opponent
-const _aiQ = new THREE.Quaternion(), _ai1 = new THREE.Vector3(), _ai2 = new THREE.Vector3(), _ai3 = new THREE.Vector3(), _aiC = { x: 0, z: 0 }, _aiN = new THREE.Vector3();
+const _aiL = new THREE.Vector3(), _aiQ = new THREE.Quaternion(), _ai1 = new THREE.Vector3(), _ai2 = new THREE.Vector3(), _ai3 = new THREE.Vector3(), _aiC = { x: 0, z: 0 }, _aiN = new THREE.Vector3();
 function cpuThink(dt, who = 1, diff) {
   const F = FIGHT, D = FIGHT_DIFFS[diff || F.cfg.diff], me = balls()[who], opp = balls()[1 - who], A = who ? F.ai : (F.ai0 || (F.ai0 = { t: 0, op: new THREE.Vector3(), ov: new THREE.Vector3(), mood: 'hunt', sayT: 99, wiggle: 1 }));
   // it sees where you are only every so often (slower on easier settings), and guesses a little ahead
@@ -3788,8 +4190,8 @@ function cpuThink(dt, who = 1, diff) {
     A.sayT -= dt; if (who && A.sayT <= 0) { A.sayT = 5 + Math.random() * 6; if (Math.random() < 0.6) say(1, pick(['come here!', 'bonk time', 'hehe', "you're going down", 'roll roll roll', 'catch me!'])); }
   }
   // target point to world, then a spring toward it, corrected for the slope of the floor
-  _ai3.set(tx, PH, tz).applyMatrix4(platM);
-  _aiN.set(0, 1, 0).applyQuaternion(platQ);
+  _ai3.set(tx, plat.topY(tx, tz), tz).applyMatrix4(platM);
+  _aiL.copy(me.p).applyMatrix4(platInv); plat.normalAt(_aiL.x, _aiL.z, _aiN).applyQuaternion(platQ);
   const slope = 5 / 7 * GRAV * mods.g;
   let axw = kp * (_ai3.x - me.p.x) - kd * me.v.x - _aiN.x * slope, azw = kp * (_ai3.z - me.p.z) - kd * me.v.z - _aiN.z * slope;
   let l = Math.hypot(axw, azw) / FIGHT_PUSH; axw /= FIGHT_PUSH; azw /= FIGHT_PUSH;
@@ -3833,18 +4235,18 @@ function spawnFightItem(type, x, z, id) {
     for (let k = 0; k < 20 && !ok; k++) { const a = Math.random() * TAU, r = Math.sqrt(Math.random()) * plat.radiusAt(a) * 0.6; x = Math.cos(a) * r; z = Math.sin(a) * r; ok = plat.closest(x, z, _c2) > 1; }
     if (!ok) return;
   }
-  const mesh = fpowMesh(type); mesh.position.set(x, PH + 0.45, z); plat.group.add(mesh);
+  const mesh = fpowMesh(type); mesh.position.set(x, plat.topY(x, z) + 0.45, z); plat.group.add(mesh);
   const it = { id: id ?? Math.floor(Math.random() * 1e9), type, x, z, age: 0, mesh }; F.items.push(it); return it;
 }
 function updateFightItems(dt, simulate) {
   const F = FIGHT;
   for (let k = F.items.length - 1; k >= 0; k--) {
     const it = F.items[k]; it.age += dt;
-    it.mesh.position.y = PH + 0.45 + Math.sin(it.age * 3) * 0.06; it.mesh.rotation.y = it.age * 1.5; it.mesh.userData.ring.rotation.x = it.age * 2;
+    it.mesh.position.y = plat.topY(it.x, it.z) + 0.45 + Math.sin(it.age * 3) * 0.06; it.mesh.rotation.y = it.age * 1.5; it.mesh.userData.ring.rotation.x = it.age * 2;
     it.mesh.scale.setScalar(Math.min(1, it.age / 0.3) * (it.age > 9.5 ? (Math.sin(it.age * 22) > 0 ? 1 : 0.4) : 1));
     if (!simulate) continue;
     let got = -1;
-    for (let i = 0; i < 2; i++) { _v1.copy(balls()[i].p).applyMatrix4(platInv); if (Math.hypot(_v1.x - it.x, _v1.z - it.z) < BALL_R + 0.3 && Math.abs(_v1.y - (PH + 0.4)) < 0.6 && !F.falling[i]) got = i; }
+    for (let i = 0; i < 2; i++) { _v1.copy(balls()[i].p).applyMatrix4(platInv); if (Math.hypot(_v1.x - it.x, _v1.z - it.z) < BALL_R + 0.3 && Math.abs(_v1.y - (plat.topY(it.x, it.z) + 0.4)) < 0.6 && !F.falling[i]) got = i; }
     if (got >= 0) grabFightItem(got, it.type, k);
     else if (it.age > 11) { plat.group.remove(it.mesh); F.items.splice(k, 1); }
   }
@@ -3872,9 +4274,10 @@ function fightTick(dt) {
   }
   if (F.phase === 'fight') F.roundT += dt;
   // shrinking floor once the round drags on
-  if (F.phase === 'fight' && F.cfg.shrink && F.roundT > 18) {
+  if (F.phase === 'fight' && F.cfg.shrink && F.roundT > F.cfg.shrinkAt) {
     if (!F.shrinkWarned) { F.shrinkWarned = true; banner('Closing in!', 'the floor is shrinking', '#ffe8a6'); Audio.eventStart(); netEvent({ t: 'banner', a: 'Closing in!', b: 'the floor is shrinking', c: '#ffe8a6' }); }
-    plat.shrink = Math.max(0.4, 1 - (F.roundT - 18) * 0.024);
+    plat.shrink = Math.max(0.4, 1 - (F.roundT - F.cfg.shrinkAt) * 0.024);
+    if (plat.hMin < -0.05 || plat.sMul < 1) plat.sMul = Math.max(-0.7, 1 - (F.roundT - F.cfg.shrinkAt) * 0.07); // a bowl slowly flips into a dome
   }
   // inputs
   const me = readFightInput();
@@ -3900,8 +4303,8 @@ function fightTick(dt) {
   for (let i = 0; i < 2; i++) {
     const b = balls()[i]; if (F.falling[i]) continue;
     _v1.copy(b.p).applyMatrix4(platInv);
-    const onTop = _v1.y > PH - 0.05 && plat.inside(_v1.x, _v1.z);
-    if (b.p.y < -2.6 || (_v1.y < -PH - 0.5 && !onTop)) {
+    const onTop = _v1.y > plat.topY(_v1.x, _v1.z) - 0.05 && plat.inside(_v1.x, _v1.z);
+    if (b.p.y < -2.6 || (_v1.y < -PH + plat.hMin - 0.5 && !onTop)) {
       F.falling[i] = true; F.fellAt[i] = F.t; Audio.fall(); shake(0.12);
       say(i, pick(['noooo!', 'aaaa!', 'byeee', 'nope!', 'whyyy']));
       if (F.phase === 'fight') { F.phase = 'decide'; F.phaseT = 0; }
@@ -3933,7 +4336,7 @@ function endRound() {
 }
 function fightHud() {
   const F = FIGHT, i = myIdx();
-  const cd = F.dashCd[i] / DASH_CD;
+  const cd = F.dashCd[i] / (DASH_CD * (F.cfg ? F.cfg.cooldown : 1));
   $('fhDash').style.setProperty('--cd', (1 - cd).toFixed(3)); $('fhDash').classList.toggle('ready', cd <= 0);
   $('dashBtn').style.setProperty('--cd', (1 - cd).toFixed(3)); $('dashBtn').classList.toggle('ready', cd <= 0);
   const p = F.pow[i], pw = Object.keys(p).filter(k => p[k] > 0).map(k => `<span class="fpw" style="--c:${FPOW[k].color}">${FPOW[k].name.replace('!', '')} ${p[k].toFixed(0)}s</span>`).join('');
@@ -3970,7 +4373,7 @@ function endFight() {
   vis2.show(false); ball2.active = false; ball2.p.set(0, -50, 0);
   vis1.setLook(myLook());
   $('fhud').classList.add('hidden'); for (const e of tagEls.concat(bubbleEls)) e.style.display = 'none';
-  mods.yawRate = 0; plat.shrink = 1;
+  mods.yawRate = 0; mods.g = 1; plat.shrink = 1; plat.sMul = 1; resetPhys(); plat.setSurface('flat', 1, true);
 }
 function rematch() {
   const F = FIGHT;
@@ -4207,10 +4610,10 @@ function onNet(m) {
   }
 }
 // never trust what arrives: only known names and finite numbers get through
-const cleanLook = l => { l = l || {}; return { ball: BALL_SKINS[l.ball] ? l.ball : 'chrome', hat: HATS[l.hat] ? l.hat : 'none', face: FACES[l.face] ? l.face : 'happy', trail: TRAILS[l.trail] ? l.trail : 'none' }; };
+const cleanLook = l => { l = l || {}; return { ball: BALL_SKINS[l.ball] ? l.ball : 'chrome', hat: HATS[l.hat] ? l.hat : 'none', face: 'none', trail: TRAILS[l.trail] ? l.trail : 'none' }; };
 function cleanCfg(c) {
   c = c || {};
-  return { opp: 'online', diff: 'normal', rounds: [1, 2, 3, 5].includes(c.rounds) ? c.rounds : 3, arena: ARENAS[c.arena] ? c.arena : 'circle', map: MAP_MOTION[c.map] ? c.map : 'gentle', shrink: c.shrink !== false, powerups: c.powerups !== false };
+  return Object.assign(normFight(c), { opp: 'online', diff: 'normal' });
 }
 // host: tell the guest the rules whenever they change, and start the match
 function netSendCfg() { if (net.role === 'host' && net.up) sendCtrl({ t: 'cfg', cfg: fightConfig() }); }
@@ -4238,7 +4641,7 @@ function netHostSend(dt) {
   if (net.sendT < 1 / 60) return; net.sendT = 0;
   const F = FIGHT;
   const B = balls().map(b => [q3(b.p.x), q3(b.p.y), q3(b.p.z), q4(b.q.x), q4(b.q.y), q4(b.q.z), q4(b.q.w), q3(b.v.x), q3(b.v.y), q3(b.v.z)]);
-  sendFast({ t: 's', n: ++net.seq, ts: Math.round(performance.now()), b: B, p: [q4(platState.ax), q4(platState.az), q4(platState.yaw), q4(platState.bob), q3(plat.shrink)],
+  sendFast({ t: 's', n: ++net.seq, ts: Math.round(performance.now()), b: B, p: [q4(platState.ax), q4(platState.az), q4(platState.yaw), q4(platState.bob), q3(plat.shrink), q3(plat.sMul)],
     ph: F.phase, rt: q3(F.roundT), dc: [q3(F.dashCd[0]), q3(F.dashCd[1])], fl: [F.falling[0] ? 1 : 0, F.falling[1] ? 1 : 0],
     pw: F.pow.map(p => [q3(p.heavy || 0), q3(p.zoom || 0), q3(p.spring || 0)]), ev: netEvQ.splice(0, 20) });
   net.pingT += dt * 60; if (net.pingT > 60) { net.pingT = 0; net.pingId++; net.pingAt = performance.now(); sendFast({ t: 'ping', id: net.pingId }); }
@@ -4281,6 +4684,7 @@ function guestFightTick(dt) {
     platState.ax = lerp(a.p[0], b.p[0], u); platState.az = lerp(a.p[1], b.p[1], u);
     let dy = b.p[2] - a.p[2]; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); platState.yaw = a.p[2] + dy * u; platState.bob = lerp(a.p[3], b.p[3], u);
     plat.shrink = clamp(lerp(a.p[4], b.p[4], u), 0.3, 1);
+    if (Number.isFinite(a.p[5]) && Number.isFinite(b.p[5])) plat.sMul = clamp(lerp(a.p[5], b.p[5], u), -1, 1);
     composePlatform();
     const L = S[S.length - 1];
     if (F.phase !== 'over' && ['count', 'fight', 'decide', 'roundEnd'].includes(L.ph)) F.phase = L.ph;
@@ -4301,7 +4705,7 @@ function guestEvent(e) {
     case 'round': {
       const shape = SHAPES[e.shape] ? e.shape : 'circle';
       if (Array.isArray(e.score)) F.score = [e.score[0] | 0, e.score[1] | 0];
-      F.round = (e.n | 0) - 1; nextRound(shape); net.snaps = []; break;
+      F.round = (e.n | 0) - 1; nextRound(shape, SURFACES[e.surf] ? e.surf : 'flat'); net.snaps = []; break;
     }
     case 'cd': if (e.n > 0) { showCount(String(e.n | 0)); Audio.count(e.n | 0); } else { showCount('FIGHT!'); Audio.count(0); } break;
     case 'bonk': if (Array.isArray(e.p) && e.p.every(Number.isFinite)) bonkFx(e.p[0], e.p[1], e.p[2], clamp(+e.s || 0, 0, 20)); break;
@@ -4539,7 +4943,7 @@ function tick(dt) {
   if (G.mode === 'custom' && (G.state === 'playing' || G.state === 'falling')) dt *= G.speed || 1;
   const running = G.state === 'playing' || G.state === 'falling' || G.state === 'menu' || G.state === 'over';
   if (running) {
-    if (G.state === 'playing' || G.state === 'falling') updateGame(dt);
+    if (G.state === 'playing' || G.state === 'falling') { updateGame(dt); if (G.control === 'ball') ballModeFrame(dt); }
     else { computeMods(dt); plat.shrink = 1; }
     const gdt = dt * (G.state === 'menu' || G.state === 'over' ? 1 : G.timeScale);
     const input = G.state === 'falling' || G.state === 'over' ? { x: 0, y: 0 } : readInput();
@@ -4559,6 +4963,7 @@ function tick(dt) {
 
 // ---------------------------------------------------------------- boot
 plat.applySkin(save.equip.platform in PLATFORM_SKINS ? save.equip.platform : 'neon');
+save.equip.face = 'none';
 for (const [k, d] of Object.entries(DEFAULT_EQUIP)) { if (!(save.equip[k] in WARDROBE[k]()) || !save.owned[k].includes(save.equip[k])) save.equip[k] = d; applyEquip(k, save.equip[k]); }
 skyBase.top.copy(SKY.top); skyBase.mid.copy(SKY.mid); skyBase.bot.copy(SKY.bot); skyBase.cloud.copy(SKY.cloud);
 applyQuality();
